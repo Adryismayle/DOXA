@@ -193,57 +193,61 @@ const Dashboard = ({ user, setUser }) => {
 
           {/* Resources Panel (Right - 1 column) */}
           <div className="space-y-6">
-            {/* Coins */}
+            {/* Doxacoin */}
             <div className="pixel-card glow-pulse" data-testid="coins-display" style={{
-              background: 'linear-gradient(135deg, #2a1a0e 0%, #1a1a2e 100%)',
-              borderColor: '#ffd700'
+              background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%)',
+              borderColor: '#60a5fa'
             }}>
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>💰 COINS 💰</p>
-                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>💎 DOXACOIN 💎</p>
+                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
                     {user?.balance?.coins || 0}
                   </p>
+                  <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#93c5fd' }}>DXC</p>
                 </div>
-                <div className="text-6xl coin-spin">💰</div>
+                <div className="text-6xl coin-spin">💎</div>
               </div>
             </div>
             
-            {/* Gems */}
+            {/* Diamandoxi */}
             <div className="pixel-card glow-pulse" data-testid="gems-display" style={{
-              background: 'linear-gradient(135deg, #2a0e2a 0%, #1a1a2e 100%)',
-              borderColor: '#ff006e'
+              background: 'linear-gradient(135deg, #581c87 0%, #6b21a8 100%)',
+              borderColor: '#a855f7'
             }}>
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ff006e' }}>💎 GEMS 💎</p>
-                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#c084fc' }}>✨ DIAMANDOXI ✨</p>
+                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
                     {user?.balance?.gems || 0}
                   </p>
+                  <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#c084fc' }}>EVENT CRYSTAL</p>
                 </div>
-                <div className="text-6xl mining-active">💎</div>
+                <div className="text-6xl mining-active">✨</div>
               </div>
             </div>
             
             {/* Energy */}
             <div className="pixel-card glow-pulse" data-testid="energy-display" style={{
-              background: 'linear-gradient(135deg, #0e2a2a 0%, #1a1a2e 100%)',
-              borderColor: '#00ffff'
+              background: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
+              borderColor: '#5eead4'
             }}>
-              <p className="text-sm mb-2" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>⚡ ENERGY ⚡</p>
+              <p className="text-sm mb-2" style={{ fontFamily: 'VT323, monospace', color: '#5eead4' }}>⚡ OPERATIONAL ENERGY ⚡</p>
               <div className="energy-bar mb-2" style={{
                 height: '32px',
-                boxShadow: '0 0 10px rgba(0, 255, 255, 0.3)'
+                borderColor: '#5eead4',
+                boxShadow: '0 0 10px rgba(94, 234, 212, 0.3)'
               }}>
                 <div 
                   className="energy-fill"
                   style={{ 
                     width: `${Math.min((user?.balance?.energy || 0) / 10, 100)}%`,
-                    boxShadow: '0 0 15px rgba(0, 255, 255, 0.8)'
+                    background: 'repeating-linear-gradient(90deg, #5eead4 0px, #5eead4 8px, #2dd4bf 8px, #2dd4bf 16px)',
+                    boxShadow: '0 0 15px rgba(94, 234, 212, 0.8)'
                   }}
                 ></div>
               </div>
-              <p className="text-3xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
+              <p className="text-3xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#5eead4' }}>
                 {user?.balance?.energy || 0} / 1000
               </p>
             </div>
