@@ -67,20 +67,20 @@ const Dashboard = ({ user, setUser }) => {
       
       <Navigation user={user} />
       
-      <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
+      <div className="relative z-10 container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-7xl">
         {/* Cockpit View with Commander */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+        <div className="mb-4 sm:mb-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between mb-2 gap-2">
+            <h2 className="text-sm sm:text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
               YOUR SHIP
             </h2>
             <button
               onClick={() => setShowCharacterCreator(true)}
-              className="pixel-btn text-sm"
+              className="pixel-btn text-xs w-full sm:w-auto"
               style={{ background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)', color: '#000' }}
               data-testid="customize-character-button"
             >
-              \u2699\ufe0f CUSTOMIZE COMMANDER
+              \u2699\ufe0f CUSTOMIZE
             </button>
           </div>
           <CockpitView 
@@ -90,37 +90,37 @@ const Dashboard = ({ user, setUser }) => {
         </div>
 
         {/* Header with Power Stats */}
-        <div className="mb-6">
+        <div className="mb-4 sm:mb-6">
           <div className="pixel-card glow-pulse" style={{ borderColor: '#a855f7' }}>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {/* Commander Info */}
               <div className="text-center md:text-left">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>EXPLORER</p>
-                <h2 className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>EXPLORER</p>
+                <h2 className="text-sm sm:text-xl number-pulse break-all" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
                   {user?.name?.split(' ')[0]?.toUpperCase() || 'UNKNOWN'}
                 </h2>
               </div>
               
               {/* Mining Power */}
               <div className="text-center power-surge">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>⚡ SHIP POWER ⚡</p>
-                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }} data-testid="total-mining-power">
+                <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>⚡ POWER ⚡</p>
+                <p className="text-2xl sm:text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }} data-testid="total-mining-power">
                   {totalMiningPower}
                 </p>
               </div>
               
               {/* Coins/Hour */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>💎 DOXACOIN/HR 💎</p>
-                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
+                <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>💎 DXC/HR 💎</p>
+                <p className="text-2xl sm:text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
                   +{coinsPerHour}
                 </p>
               </div>
               
               {/* Active Miners */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>🛸 ACTIVE MODULES 🛸</p>
-                <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>🛸 MODULES 🛸</p>
+                <p className="text-2xl sm:text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
                   {user?.miners?.length || 0}
                 </p>
               </div>
