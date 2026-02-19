@@ -27,12 +27,19 @@ const Navigation = ({ user }) => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div 
-            className="text-lg sm:text-2xl cursor-pointer hover:text-[#60a5fa] transition-colors"
-            style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7', textShadow: '0 0 10px rgba(168, 85, 247, 0.6)' }}
+            className="cursor-pointer hover:opacity-80 transition-opacity"
             onClick={() => navigate('/dashboard')}
             data-testid="nav-logo"
           >
-            DOXA
+            <img 
+              src="/doxa-text-logo.png" 
+              alt="DOXA" 
+              className="h-8 sm:h-10"
+              style={{ 
+                imageRendering: 'pixelated',
+                filter: 'drop-shadow(0 0 8px rgba(96, 165, 250, 0.6))'
+              }}
+            />
           </div>
           
           {/* Desktop Menu */}
