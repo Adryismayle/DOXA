@@ -227,15 +227,6 @@ const TerritoryMap = ({ user, setUser }) => {
         }
       });
 
-        // Planet emoji (if discovered)
-        if (system.discovered && scale > 0.5) {
-          ctx.font = `${planet.size * scale}px Arial`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(planet.emoji, px, py);
-        }
-      });
-
       // Draw system name and status
       if (scale > 0.6) {
         ctx.fillStyle = system.discovered ? '#a855f7' : '#666';
