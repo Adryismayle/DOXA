@@ -45,6 +45,12 @@ class User(BaseModel):
     territories: List[str] = Field(default_factory=list)
     miners: List[Dict] = Field(default_factory=list)
     season_pass: Dict = Field(default_factory=lambda: {"tier": "free", "level": 1, "claimed_rewards": []})
+    ship: Dict = Field(default_factory=lambda: {
+        "id": "cruiser",
+        "name": "PHOENIX CRUISER",
+        "image": "/ship1.gif",
+        "stats": {"speed": 3, "shields": 4, "firepower": 3, "sensors": 4}
+    })
     character: Dict = Field(default_factory=lambda: {
         "skin": "#ffd4a3",
         "hairColor": "#2c1810",
