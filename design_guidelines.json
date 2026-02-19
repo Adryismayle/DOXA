@@ -1,0 +1,239 @@
+{
+  "identity": {
+    "name": "Doxa Adventure",
+    "mission": "Create an immersive space conquest and mining simulator that blends strategic depth with arcade fun.",
+    "vibe": "Stellaris meets Cyberpunk. Deep space mystery, high-tech interfaces, neon energy, and industrial mining grit.",
+    "archetype": "The Commander",
+    "emotional_tone": "Strategic, Rewarding, Infinite, High-Tech"
+  },
+  "typography": {
+    "primary_font": {
+      "name": "Rajdhani",
+      "usage": "Headings, Titles, Big Numbers",
+      "weights": ["600", "700"],
+      "fallback": "sans-serif",
+      "google_font_url": "https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap"
+    },
+    "secondary_font": {
+      "name": "Chivo",
+      "usage": "Body text, Descriptions, UI elements",
+      "weights": ["400", "500"],
+      "fallback": "sans-serif",
+      "google_font_url": "https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600&display=swap"
+    },
+    "mono_font": {
+      "name": "JetBrains Mono",
+      "usage": "Code snippets, Resource counters, Coordinates",
+      "weights": ["400"],
+      "fallback": "monospace",
+      "google_font_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "default": "#050508",
+        "paper": "#0F111A",
+        "subtle": "#1A1D2D"
+      },
+      "primary": {
+        "main": "#00F0FF",
+        "light": "#5CFFFF",
+        "dark": "#00B8CC",
+        "contrast": "#000000"
+      },
+      "secondary": {
+        "main": "#FFD700",
+        "light": "#FFE55C",
+        "dark": "#B29600",
+        "contrast": "#000000"
+      },
+      "accent": {
+        "success": "#00FF94",
+        "warning": "#FFB020",
+        "error": "#FF2E2E",
+        "info": "#2E95FF"
+      },
+      "text": {
+        "primary": "#FFFFFF",
+        "secondary": "#94A3B8",
+        "disabled": "#475569"
+      },
+      "border": {
+        "default": "rgba(255, 255, 255, 0.1)",
+        "active": "rgba(0, 240, 255, 0.5)"
+      }
+    },
+    "gradients": {
+      "primary": "linear-gradient(135deg, #00F0FF 0%, #0057FF 100%)",
+      "gold": "linear-gradient(135deg, #FFD700 0%, #FFA500 100%)",
+      "void": "linear-gradient(180deg, #050508 0%, #0F111A 100%)",
+      "glass": "linear-gradient(180deg, rgba(21, 23, 37, 0.7) 0%, rgba(21, 23, 37, 0.3) 100%)"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid",
+    "spacing_scale": "Tailwind Default (p-4, p-6, p-8, p-12)",
+    "container_width": "max-w-7xl",
+    "sidebar_width": "w-64",
+    "border_radius": {
+      "sm": "2px",
+      "md": "4px",
+      "lg": "8px",
+      "xl": "16px"
+    },
+    "z_index": {
+      "modal": 50,
+      "dropdown": 40,
+      "sticky": 30,
+      "overlay": 20
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Glassmorphism",
+      "border": "1px solid rgba(255, 255, 255, 0.08)",
+      "background": "rgba(15, 17, 26, 0.6)",
+      "backdrop_filter": "blur(12px)",
+      "hover_effect": "border-color: rgba(0, 240, 255, 0.4); transform: translateY(-2px);"
+    },
+    "buttons": {
+      "primary": {
+        "bg": "bg-cyan-500",
+        "text": "text-black",
+        "shape": "clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%)",
+        "hover": "brightness-110 shadow-[0_0_15px_rgba(0,240,255,0.5)]"
+      },
+      "secondary": {
+        "bg": "transparent",
+        "border": "border border-cyan-500/50",
+        "text": "text-cyan-400",
+        "hover": "bg-cyan-500/10"
+      }
+    },
+    "inputs": {
+      "bg": "bg-black/40",
+      "border": "border-white/10",
+      "focus": "border-cyan-500 ring-1 ring-cyan-500/50"
+    }
+  },
+  "assets": {
+    "backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1770699197193-8bab6f147108?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxzY2ktZmklMjBzcGFjZSUyMGJhY2tncm91bmQlMjBuZWJ1bGElMjBzdGFyc3xlbnwwfHx8fDE3NzE0NzE2MjV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Deep space nebula green/white",
+        "category": "hero_bg"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1711995364023-d8b985bc50cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxzY2ktZmklMjBzcGFjZSUyMGJhY2tncm91bmQlMjBuZWJ1bGElMjBzdGFyc3xlbnwwfHx8fDE3NzE0NzE2MjV8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Star cluster birth region",
+        "category": "dashboard_bg"
+      }
+    ],
+    "planets": [
+      {
+        "url": "https://images.unsplash.com/photo-1770699197193-8bab6f147108?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxhbGllbiUyMHBsYW5ldCUyMHN1cmZhY2UlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzcxNDcxNjI5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Green Planet",
+        "category": "territory_1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1769406525627-badf92979131?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHw0fHxhbGllbiUyMHBsYW5ldCUyMHN1cmZhY2UlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzcxNDcxNjI5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Purple/Yellow Planet",
+        "category": "territory_2"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1770699196996-1c94e091cdfb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxhbGllbiUyMHBsYW5ldCUyMHN1cmZhY2UlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzcxNDcxNjI5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Orange Textured Planet",
+        "category": "territory_3"
+      }
+    ],
+    "minigames": [
+      {
+        "url": "https://images.unsplash.com/photo-1759171052927-83f3b3a72b2b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxhcmNhZGUlMjBnYW1lJTIwcGl4ZWwlMjBhcnQlMjBzcGFjZSUyMHNob290ZXJ8ZW58MHx8fHwxNzcxNDcxNjQxfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Pixel Art Space Shooter",
+        "category": "game_thumb_1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1653142267767-a66c7cf17bc1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwyfHxmdXR1cmlzdGljJTIwcmFjaW5nJTIwZ2FtZSUyMGN5YmVyJTIwY2l0eXxlbnwwfHx8fDE3NzE0NzE2NDR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cyber City Racing",
+        "category": "game_thumb_2"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1768933294578-02022bfb7532?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHw0fHxhcmNhZGUlMjBnYW1lJTIwcGl4ZWwlMjBhcnQlMjBzcGFjZSUyMHNob290ZXJ8ZW58MHx8fHwxNzcxNDcxNjQxfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Pixel Ghost Art",
+        "category": "game_thumb_3"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1672872476232-da16b45c9001?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwcmFjaW5nJTIwZ2FtZSUyMGN5YmVyJTIwY2l0eXxlbnwwfHx8fDE3NzE0NzE2NDR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Neon City Night",
+        "category": "game_thumb_4"
+      }
+    ],
+    "icons": [
+      {
+        "url": "https://images.unsplash.com/photo-1643685493318-a9b1cd6d27ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxnb2xkJTIwY29pbiUyMHNjaS1maSUyMGljb258ZW58MHx8fHwxNzcxNDcxNjQ1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Gold Coin",
+        "category": "currency_icon"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1670593378754-3f49ced70991?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwyfHxibHVlJTIwZW5lcmd5JTIwY3J5c3RhbCUyMGdsb3dpbmclMjBpY29ufGVufDB8fHx8MTc3MTQ3MTY0N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Blue Energy Cube",
+        "category": "energy_icon"
+      }
+    ],
+    "mining_equipment": [
+      {
+        "url": "https://images.unsplash.com/photo-1634141737317-0b062ab46a18?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwbWluaW5nJTIwZHJpbGwlMjBtYWNoaW5lJTIwc2NpLWZpfGVufDB8fHx8MTc3MTQ3MTYyN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Futuristic City Model (Mining Base)",
+        "category": "mining_rig_1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1722231525969-666c3606f690?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxmdXR1cmlzdGljJTIwbWluaW5nJTIwZHJpbGwlMjBtYWNoaW5lJTIwc2NpLWZpfGVufDB8fHx8MTc3MTQ3MTYyN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Mars Rover White",
+        "category": "mining_rover_1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1718453908989-9908c12ba77d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxmdXR1cmlzdGljJTIwbWluaW5nJTIwZHJpbGwlMjBtYWNoaW5lJTIwc2NpLWZpfGVufDB8fHx8MTc3MTQ3MTYyN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Mech Robot",
+        "category": "mining_mech_1"
+      }
+    ]
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-xl bg-black/40 border border-white/10",
+    "neon_glow": "shadow-[0_0_10px_rgba(0,240,255,0.3)]",
+    "grid_overlay": "bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]",
+    "scanlines": "repeating-linear-gradient(0deg, transparent, transparent 2px, #000000 3px)"
+  },
+  "instructions_to_main_agent": [
+    "Use the 'Rajdhani' font for all headings to give a technical, sci-fi feel.",
+    "Implement the 'Bento Grid' layout for the main dashboard, ensuring widgets span intelligently.",
+    "Use the provided space background images for the main container backgrounds, with a dark overlay (bg-black/80) to ensure text readability.",
+    "For the 'Mining' section, use the rover and mech images as visual representations of the player's assets.",
+    "The 'Energy' and 'Currency' displays should use the provided icons and be prominent in the UI.",
+    "Ensure all interactive elements have a hover state that increases brightness or adds a neon glow.",
+    "Use 'sonner' for all in-game notifications (e.g., 'Mining Complete', 'Energy Low').",
+    "Strictly follow the dark mode color palette. Do not use light backgrounds.",
+    "Add 'data-testid' to all buttons, inputs, and major containers."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
