@@ -67,36 +67,36 @@ const Dashboard = ({ user, setUser }) => {
       <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
         {/* Header with Power Stats */}
         <div className="mb-6">
-          <div className="pixel-card glow-pulse">
+          <div className="pixel-card glow-pulse" style={{ borderColor: '#a855f7' }}>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {/* Commander Info */}
               <div className="text-center md:text-left">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>COMMANDER</p>
-                <h2 className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
-                  {user?.name?.split(' ')[0]?.toUpperCase() || 'PLAYER'}
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>EXPLORER</p>
+                <h2 className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                  {user?.name?.split(' ')[0]?.toUpperCase() || 'UNKNOWN'}
                 </h2>
               </div>
               
               {/* Mining Power */}
               <div className="text-center power-surge">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>⚡ MINING POWER ⚡</p>
-                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }} data-testid="total-mining-power">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>⚡ SHIP POWER ⚡</p>
+                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }} data-testid="total-mining-power">
                   {totalMiningPower}
                 </p>
               </div>
               
               {/* Coins/Hour */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ff9f' }}>💰 COINS/HOUR 💰</p>
-                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>💎 DOXACOIN/HR 💎</p>
+                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
                   +{coinsPerHour}
                 </p>
               </div>
               
               {/* Active Miners */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>🏭 ACTIVE RIGS 🏭</p>
-                <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>🛸 ACTIVE MODULES 🛸</p>
+                <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
                   {user?.miners?.length || 0}
                 </p>
               </div>
