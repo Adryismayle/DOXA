@@ -290,27 +290,29 @@ const Dashboard = ({ user, setUser }) => {
                 🎮 MINIGAMES
               </button>
               
-              <button
-                onClick={() => navigate('/territory')}
-                className="pixel-btn pixel-btn-secondary"
-                data-testid="view-territories-button"
-              >
-                🌍 TERRITORIES
-              </button>
-              
-              <button
-                onClick={() => navigate('/season-pass')}
-                className="pixel-btn pixel-btn-gold"
-                data-testid="view-season-pass-button"
-              >
-                ⭐ SEASON PASS
-              </button>
-              
               <AdRewardButton 
                 rewardAmount={50}
                 rewardType="coins"
                 onRewardEarned={handleAdReward}
               />
+              
+              <button
+                onClick={() => toast.info('STAR MAP - Coming Soon!', { icon: '🌍' })}
+                className="pixel-btn opacity-50 cursor-not-allowed"
+                style={{ background: '#444' }}
+                data-testid="view-territories-button"
+              >
+                🌍 MAP <span className="text-[8px]">SOON</span>
+              </button>
+              
+              <button
+                onClick={() => toast.info('EXPLORER PASS - Coming Soon!', { icon: '⭐' })}
+                className="pixel-btn opacity-50 cursor-not-allowed"
+                style={{ background: '#444' }}
+                data-testid="view-season-pass-button"
+              >
+                ⭐ PASS <span className="text-[8px]">SOON</span>
+              </button>
             </div>
           </div>
 
