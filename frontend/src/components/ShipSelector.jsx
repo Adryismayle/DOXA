@@ -106,6 +106,9 @@ const ShipSelector = ({ open, onClose, currentShip, onSave }) => {
           >
             SELECT YOUR SHIP
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            Choose your flagship from the available ships
+          </DialogDescription>
         </DialogHeader>
 
         <div className="p-4 sm:p-6">
