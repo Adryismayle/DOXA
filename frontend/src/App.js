@@ -1,6 +1,6 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 
 // Pages
@@ -8,15 +8,41 @@ import LandingPage from "@/pages/LandingPage";
 import AuthCallback from "@/pages/AuthCallback";
 import Dashboard from "@/pages/Dashboard";
 import MinigamesPage from "@/pages/MinigamesPage";
-import TerritoryMap from "@/pages/TerritoryMap";
-import SeasonPass from "@/pages/SeasonPass";
-import Shop from "@/pages/Shop";
+import ComingSoonPage from "@/pages/ComingSoonPage";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 axios.defaults.withCredentials = true;
+
+// Coming Soon wrapper components
+const TerritoryComingSoon = ({ user }) => (
+  <ComingSoonPage 
+    user={user} 
+    title="STAR MAP" 
+    icon="🌍" 
+    description="Explore the galaxy, claim territories, and discover the lost DOXA. The interactive star map is under development."
+  />
+);
+
+const SeasonPassComingSoon = ({ user }) => (
+  <ComingSoonPage 
+    user={user} 
+    title="EXPLORER PASS" 
+    icon="⭐" 
+    description="Unlock exclusive rewards, rare ships, and special missions. The Explorer Pass system is being prepared."
+  />
+);
+
+const ShopComingSoon = ({ user }) => (
+  <ComingSoonPage 
+    user={user} 
+    title="SHIPYARD" 
+    icon="🚀" 
+    description="Upgrade your ship, purchase modules, and acquire rare equipment. The Shipyard is under construction."
+  />
+);
 
 function AppRouter() {
   const location = useLocation();
@@ -31,9 +57,9 @@ function AppRouter() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/minigames" element={<ProtectedRoute><MinigamesPage /></ProtectedRoute>} />
-      <Route path="/territory" element={<ProtectedRoute><TerritoryMap /></ProtectedRoute>} />
-      <Route path="/season-pass" element={<ProtectedRoute><SeasonPass /></ProtectedRoute>} />
-      <Route path="/shop" element={<ProtectedRoute><Shop /></ProtectedRoute>} />
+      <Route path="/territory" element={<ProtectedRoute><TerritoryComingSoon /></ProtectedRoute>} />
+      <Route path="/season-pass" element={<ProtectedRoute><SeasonPassComingSoon /></ProtectedRoute>} />
+      <Route path="/shop" element={<ProtectedRoute><ShopComingSoon /></ProtectedRoute>} />
       <Route path="/payment-success" element={<ProtectedRoute><PaymentSuccess /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
