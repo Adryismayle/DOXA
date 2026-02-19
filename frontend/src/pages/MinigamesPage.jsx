@@ -66,22 +66,22 @@ const MinigamesPage = ({ user, setUser }) => {
       
       <Navigation user={user} />
       
-      <div className="relative z-10 container mx-auto px-4 py-8 max-w-6xl">
-        <div className="text-center mb-12">
+      <div className="relative z-10 container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-6xl">
+        <div className="text-center mb-8 sm:mb-12">
           <h1 
-            className="text-3xl md:text-5xl mb-4 pixel-text-shadow"
-            style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}
+            className="text-2xl sm:text-3xl md:text-5xl mb-4 pixel-text-shadow"
+            style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}
             data-testid="minigames-title"
           >
             ARCADE
           </h1>
-          <p className="text-xl" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>
+          <p className="text-base sm:text-xl" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>
             PLAY GAMES • EARN ENERGY
           </p>
         </div>
 
         {!selectedGame ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
             {MINIGAMES.map((game) => (
               <div 
                 key={game.id} 
