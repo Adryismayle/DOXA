@@ -32,6 +32,7 @@ const STAR_SYSTEMS = [
 const TerritoryMap = ({ user, setUser }) => {
   const navigate = useNavigate();
   const canvasRef = useRef(null);
+  const planetSpriteRef = useRef(null);
   const [offset, setOffset] = useState({ x: 200, y: 100 });
   const [scale, setScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
@@ -40,6 +41,17 @@ const TerritoryMap = ({ user, setUser }) => {
   const [systems, setSystems] = useState([]);
   const [hoveredSystem, setHoveredSystem] = useState(null);
   const [showHelp, setShowHelp] = useState(false);
+  const [spritesLoaded, setSpritesLoaded] = useState(false);
+
+  // Load planet sprite sheet
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/planets.png';
+    img.onload = () => {
+      planetSpriteRef.current = img;
+      setSpritesLoaded(true);
+    };
+  }, []);
 
   useEffect(() => {
     // Generate random planets for each system
@@ -52,18 +64,34 @@ const TerritoryMap = ({ user, setUser }) => {
   }, [user]);
 
   useEffect(() => {
-    drawMap();
-  }, [systems, offset, scale, selectedSystem, hoveredSystem]);
+    if (spritesLoaded) {
+      drawMap();
+    }
+  }, [systems, offset, scale, selectedSystem, hoveredSystem, spritesLoaded]);
 
   const generateRandomPlanets = () => {
     const numPlanets = Math.floor(Math.random() * 4) + 2; // 2-5 planets
+    // Planet sprite positions in the sprite sheet (approximate 64x64 tiles)
+    const spritePositions = [
+      { sx: 0, sy: 0 },     // Planet 1
+      { sx: 64, sy: 0 },    // Planet 2
+      { sx: 128, sy: 0 },   // Planet 3
+      { sx: 192, sy: 0 },   // Planet 4
+      { sx: 0, sy: 64 },    // Planet 5
+      { sx: 64, sy: 64 },   // Planet 6
+      { sx: 128, sy: 64 },  // Planet 7
+      { sx: 192, sy: 64 },  // Planet 8
+    ];
+    
     return Array.from({ length: numPlanets }, (_, i) => {
       const randomType = PLANET_TYPES[Math.floor(Math.random() * PLANET_TYPES.length)];
+      const randomSprite = spritePositions[Math.floor(Math.random() * spritePositions.length)];
       return {
         ...randomType,
+        ...randomSprite,
         orbitRadius: 60 + (i * 40),
         orbitSpeed: 0.5 + (Math.random() * 0.5),
-        size: 20 + Math.random() * 15
+        size: 30 + Math.random() * 20
       };
     });
   };
