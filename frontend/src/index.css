@@ -33,11 +33,12 @@ code, .mono {
 
 /* Pixel art card styling */
 .pixel-card {
-  background: #1a1a2e;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   border: 4px solid #00ff9f;
   box-shadow: 
     0 0 0 2px #0a0a1a,
     0 0 0 4px #00ff9f,
+    0 0 20px rgba(0, 255, 159, 0.4),
     8px 8px 0 0 rgba(0, 255, 159, 0.3);
   padding: 1.5rem;
   position: relative;
@@ -48,6 +49,7 @@ code, .mono {
   box-shadow: 
     0 0 0 2px #0a0a1a,
     0 0 0 4px #00ffff,
+    0 0 30px rgba(0, 255, 255, 0.6),
     10px 10px 0 0 rgba(0, 255, 255, 0.4);
   border-color: #00ffff;
 }
@@ -186,6 +188,67 @@ code, .mono {
 
 .blink {
   animation: blink 1s steps(2) infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 255, 159, 0.5), 0 0 20px rgba(0, 255, 159, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 159, 0.8), 0 0 40px rgba(0, 255, 159, 0.5);
+  }
+}
+
+.glow-pulse {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes mining {
+  0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  25% {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+  }
+  75% {
+    transform: translateY(3px);
+    filter: brightness(1.1);
+  }
+}
+
+.mining-active {
+  animation: mining 1.5s ease-in-out infinite;
+}
+
+@keyframes numberPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.number-pulse {
+  animation: numberPulse 2s ease-in-out infinite;
+}
+
+@keyframes powerSurge {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+  }
+}
+
+.power-surge {
+  animation: powerSurge 1.5s ease-in-out infinite;
 }
 
 @keyframes bounce {
