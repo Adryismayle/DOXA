@@ -247,85 +247,101 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
   const drawPlanet = (ctx, game, currentHealth) => {
     const planet = game.planet;
     const scale = game.scale;
-    
     const healthPercent = currentHealth / 100;
-    const baseColor = healthPercent > 0.7 ? '#e8744f' : 
-                     healthPercent > 0.4 ? '#ff4500' : 
-                     '#8b0000';
     
     ctx.save();
     
-    // Outer glow
+    // Slow rotation
+    game.rotation += 0.002;
+    
+    // Outer glow based on health
+    const glowColor = healthPercent > 0.7 ? 'rgba(0, 255, 159, 0.3)' : 
+                      healthPercent > 0.4 ? 'rgba(255, 165, 0, 0.4)' : 
+                      'rgba(255, 0, 110, 0.5)';
+    
     const gradient = ctx.createRadialGradient(
-      planet.x, planet.y, planet.radius * 0.5,
-      planet.x, planet.y, planet.radius * 1.2
+      planet.x, planet.y, planet.radius * 0.8,
+      planet.x, planet.y, planet.radius * 1.4
     );
-    gradient.addColorStop(0, baseColor);
-    gradient.addColorStop(0.7, '#4a0000');
+    gradient.addColorStop(0, 'transparent');
+    gradient.addColorStop(0.5, glowColor);
     gradient.addColorStop(1, 'transparent');
     
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.arc(planet.x, planet.y, planet.radius * 1.2, 0, Math.PI * 2);
+    ctx.arc(planet.x, planet.y, planet.radius * 1.4, 0, Math.PI * 2);
     ctx.fill();
 
-    // Main planet body
-    ctx.fillStyle = baseColor;
-    ctx.beginPath();
-    ctx.arc(planet.x, planet.y, planet.radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Surface details
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2;
-      const dist = planet.radius * 0.4;
-      const size = (15 + Math.random() * 15) * scale;
-      ctx.beginPath();
-      ctx.arc(
-        planet.x + Math.cos(angle) * dist,
-        planet.y + Math.sin(angle) * dist,
-        size,
-        0,
-        Math.PI * 2
-      );
-      ctx.fill();
+    // Draw the planet sprite with rotation
+    if (planetImageRef.current) {
+      ctx.translate(planet.x, planet.y);
+      ctx.rotate(game.rotation);
+      
+      const size = planet.radius * 2;
+      
+      // Apply damage tint as health decreases
+      if (healthPercent < 0.7) {
+        ctx.globalAlpha = 1;
+        ctx.drawImage(
+          planetImageRef.current,
+          -size / 2,
+          -size / 2,
+          size,
+          size
+        );
+        
+        // Damage overlay
+        ctx.globalCompositeOperation = 'source-atop';
+        const damageIntensity = (0.7 - healthPercent) / 0.7;
+        ctx.fillStyle = `rgba(255, ${Math.floor(100 - damageIntensity * 100)}, 0, ${damageIntensity * 0.5})`;
+        ctx.fillRect(-size / 2, -size / 2, size, size);
+        ctx.globalCompositeOperation = 'source-over';
+      } else {
+        ctx.drawImage(
+          planetImageRef.current,
+          -size / 2,
+          -size / 2,
+          size,
+          size
+        );
+      }
+      
+      ctx.rotate(-game.rotation);
+      ctx.translate(-planet.x, -planet.y);
     }
 
-    // Lava flows
-    ctx.strokeStyle = '#ffa500';
-    ctx.lineWidth = 3 * scale;
-    for (let i = 0; i < 5; i++) {
-      const angle = (i / 5) * Math.PI * 2 + Date.now() * 0.0001;
-      ctx.beginPath();
-      ctx.arc(planet.x, planet.y, planet.radius * 0.7, angle, angle + 0.5);
-      ctx.stroke();
+    // Draw cracks on low health
+    if (healthPercent < 0.5) {
+      ctx.strokeStyle = '#ff006e';
+      ctx.lineWidth = 3 * scale;
+      ctx.shadowColor = '#ff006e';
+      ctx.shadowBlur = 10;
+      game.cracks.forEach(crack => {
+        ctx.beginPath();
+        ctx.moveTo(planet.x + crack.x, planet.y + crack.y);
+        ctx.lineTo(
+          planet.x + crack.x + Math.cos(crack.angle) * crack.length,
+          planet.y + crack.y + Math.sin(crack.angle) * crack.length
+        );
+        ctx.stroke();
+      });
+      ctx.shadowBlur = 0;
     }
 
-    // Draw cracks
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 3 * scale;
-    game.cracks.forEach(crack => {
-      ctx.beginPath();
-      ctx.moveTo(planet.x + crack.x, planet.y + crack.y);
-      ctx.lineTo(
-        planet.x + crack.x + Math.cos(crack.angle) * crack.length,
-        planet.y + crack.y + Math.sin(crack.angle) * crack.length
-      );
-      ctx.stroke();
-    });
-
-    // Highlight
-    const highlight = ctx.createRadialGradient(
-      planet.x - 30 * scale, planet.y - 30 * scale, 10 * scale,
-      planet.x - 30 * scale, planet.y - 30 * scale, 60 * scale
-    );
-    highlight.addColorStop(0, 'rgba(255, 200, 100, 0.4)');
-    highlight.addColorStop(1, 'transparent');
-    ctx.fillStyle = highlight;
-    ctx.beginPath();
-    ctx.arc(planet.x - 30 * scale, planet.y - 30 * scale, 60 * scale, 0, Math.PI * 2);
-    ctx.fill();
+    // Fire particles at low health
+    if (healthPercent < 0.3) {
+      for (let i = 0; i < 3; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = planet.radius * (0.8 + Math.random() * 0.3);
+        const x = planet.x + Math.cos(angle) * dist;
+        const y = planet.y + Math.sin(angle) * dist;
+        
+        ctx.fillStyle = Math.random() > 0.5 ? '#ff6b4a' : '#ffa500';
+        ctx.beginPath();
+        ctx.arc(x, y, (4 + Math.random() * 6) * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     ctx.restore();
   };
