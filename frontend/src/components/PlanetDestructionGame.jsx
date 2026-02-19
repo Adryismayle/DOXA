@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 const PlanetDestructionGame = ({ onGameEnd }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const planetImageRef = useRef(null);
   const [gameState, setGameState] = useState('playing'); // playing, won, lost
   const [health, setHealth] = useState(100);
   const [clicks, setClicks] = useState(0);
@@ -10,6 +11,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
   const [damageEffects, setDamageEffects] = useState([]);
   const [canvasSize, setCanvasSize] = useState({ width: 700, height: 600 });
   const [isMobile, setIsMobile] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
   
   const gameRef = useRef({
     planet: { x: 350, y: 300, radius: 120 },
@@ -18,8 +20,19 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
     animationId: null,
     explosionPhase: 0,
     shakeIntensity: 0,
-    scale: 1
+    scale: 1,
+    rotation: 0
   });
+
+  // Load planet image
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/target-planet.png';
+    img.onload = () => {
+      planetImageRef.current = img;
+      setImageLoaded(true);
+    };
+  }, []);
 
   // Detect mobile and set canvas size
   useEffect(() => {
@@ -50,7 +63,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !imageLoaded) return;
 
     gameRef.current.animationId = requestAnimationFrame(gameLoop);
 
