@@ -181,7 +181,7 @@ const Dashboard = ({ user, setUser }) => {
                   </p>
                   <button
                     onClick={() => navigate('/shop')}
-                    className=\"pixel-btn\"
+                    className="pixel-btn"
                     style={{ background: 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)', color: '#fff' }}
                   >
                     VISIT SHIPYARD
