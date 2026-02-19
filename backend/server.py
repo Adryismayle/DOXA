@@ -99,6 +99,9 @@ class MinerPurchaseRequest(BaseModel):
 class CharacterUpdateRequest(BaseModel):
     character: Dict
 
+class ShipUpdateRequest(BaseModel):
+    ship: Dict
+
 # Helper: Get current user from session token
 async def get_current_user(authorization: Optional[str] = Header(None), request: Request = None):
     # REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
