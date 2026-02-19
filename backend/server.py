@@ -353,6 +353,17 @@ async def update_character(char_req: CharacterUpdateRequest, current_user: User 
     
     return {"success": True, "message": "Character updated!", "character": char_req.character}
 
+# SHIP CUSTOMIZATION
+@api_router.post("/game/ship/update")
+async def update_ship(ship_req: ShipUpdateRequest, current_user: User = Depends(get_current_user)):
+    """Update selected ship"""
+    await db.users.update_one(
+        {"user_id": current_user.user_id},
+        {"$set": {"ship": ship_req.ship}}
+    )
+    
+    return {"success": True, "message": "Ship updated!", "ship": ship_req.ship}
+
 # AD REWARD ENDPOINTS
 @api_router.post("/ads/reward")
 async def claim_ad_reward(reward_req: AdRewardRequest, current_user: User = Depends(get_current_user)):
