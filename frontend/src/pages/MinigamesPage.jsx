@@ -90,22 +90,22 @@ const MinigamesPage = ({ user, setUser }) => {
                 data-testid={`game-card-${game.id}`}
               >
                 <div className="text-center">
-                  <div className="text-7xl mb-4">{game.icon}</div>
+                  <div className="text-5xl sm:text-7xl mb-4">{game.icon}</div>
                   <h3 
-                    className="text-xl mb-2"
+                    className="text-sm sm:text-xl mb-2"
                     style={{ fontFamily: 'Press Start 2P, cursive', color: game.playable ? '#a855f7' : '#666' }}
                   >
                     {game.name}
                   </h3>
-                  <p className="text-lg mb-4" style={{ fontFamily: 'VT323, monospace' }}>
+                  <p className="text-base sm:text-lg mb-4" style={{ fontFamily: 'VT323, monospace' }}>
                     {game.description}
                   </p>
-                  <p className="text-md mb-6" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>
+                  <p className="text-sm sm:text-md mb-4 sm:mb-6" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>
                     MAX SCORE: {game.maxScore}
                   </p>
                   <button
                     onClick={() => startGame(game)}
-                    className="pixel-btn"
+                    className="pixel-btn text-sm sm:text-base"
                     style={{ 
                       background: game.playable 
                         ? 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)' 
@@ -121,37 +121,51 @@ const MinigamesPage = ({ user, setUser }) => {
             ))}
           </div>
         ) : (
-          <div className="pixel-card max-w-4xl mx-auto" style={{ borderColor: '#a855f7' }}>
-            <div className="text-center">
-              <h2 
-                className="text-2xl mb-6"
-                style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}
+          <div className="max-w-4xl mx-auto">
+            {/* Back button */}
+            {!playing && (
+              <button
+                onClick={() => setSelectedGame(null)}
+                className="pixel-btn mb-4 text-sm"
+                style={{ background: '#444' }}
+                data-testid="back-to-games"
               >
-                {selectedGame.name}
-              </h2>
-              
-              {selectedGame.id === 'space_invaders' && playing && (
-                <SpaceInvadersGame onGameEnd={endGame} />
-              )}
-              
-              {selectedGame.id === 'planet_destruction' && playing && (
-                <PlanetDestructionGame onGameEnd={endGame} />
-              )}
-              
-              {!playing && score > 0 && (
-                <div>
-                  <div className="text-8xl mb-6">✅</div>
-                  <p className="text-2xl mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
-                    MISSION COMPLETE!
-                  </p>
-                  <p className="text-4xl mb-2" style={{ fontFamily: 'VT323, monospace' }}>
-                    FINAL SCORE: {score}
-                  </p>
-                  <p className="text-2xl" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>
-                    ENERGY EARNED: {Math.min(Math.floor(score / 10), 50)}
-                  </p>
-                </div>
-              )}
+                ← BACK TO GAMES
+              </button>
+            )}
+            
+            <div className="pixel-card" style={{ borderColor: '#a855f7' }}>
+              <div className="text-center">
+                <h2 
+                  className="text-lg sm:text-2xl mb-4 sm:mb-6"
+                  style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}
+                >
+                  {selectedGame.name}
+                </h2>
+                
+                {selectedGame.id === 'space_invaders' && playing && (
+                  <SpaceInvadersGame onGameEnd={endGame} />
+                )}
+                
+                {selectedGame.id === 'planet_destruction' && playing && (
+                  <PlanetDestructionGame onGameEnd={endGame} />
+                )}
+                
+                {!playing && score > 0 && (
+                  <div>
+                    <div className="text-6xl sm:text-8xl mb-6">✅</div>
+                    <p className="text-lg sm:text-2xl mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                      MISSION COMPLETE!
+                    </p>
+                    <p className="text-2xl sm:text-4xl mb-2" style={{ fontFamily: 'VT323, monospace' }}>
+                      FINAL SCORE: {score}
+                    </p>
+                    <p className="text-xl sm:text-2xl" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>
+                      ENERGY EARNED: {Math.min(Math.floor(score / 10), 50)}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
