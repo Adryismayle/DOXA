@@ -1,0 +1,195 @@
+<analysis>**original_problem_statement:**
+The user wants to create an online sci-fi exploration and strategy game called “DOXA: The Lost Galaxy”.
+
+**PRODUCT REQUIREMENTS:**
+
+**Core Concept:**
+- An idle/resource game like RollerCoin.
+- Grand space exploration inspired by Stellaris.
+- Persistent online progression.
+- Hybrid of strategy and casual minigames.
+- A cinematic intro screen to set the story.
+
+**Player & Progression:**
+- The player is an explorer searching for the lost DOXA Galaxy.
+- Starts with a basic ship, minimal resources, and an AI companion.
+- The main ship is upgradeable (engines, shields, sensors, etc.).
+- Optional: Recruit crew members for bonuses.
+
+**Gameplay Loops:**
+- **Minigames:** Play arcade-style minigames (like Space Invaders and a tapping game) to earn Operational Energy.
+- **Energy System:** Energy is used for all major actions (mining, travel, research).
+- **Exploration:** Use an interactive 2D pixel-art map to explore star systems, which contain planets, resources, and anomalies.
+- **Resources & Currency:** Collect resources like Energy Crystals, Rare Metals, etc. The primary currency is Doxacoin (DXC).
+
+**Features:**
+- **Season Pass:** A pass with free and paid tiers.
+- **Ad-to-Earn:** Players can watch ads to earn currency.
+- **Authentication:** Google OAuth login.
+- **Payments:** Stripe for real-money purchases (e.g., season pass).
+
+**Visual Style:**
+- 2D pixel art with modern effects (glow, animations).
+- Futuristic UI with a dark space theme and neon purple/blue accents.
+- An interactive, Stellaris-style map with custom planet sprites.
+- A customizable commander/hero sprite sitting in a spaceship cockpit.
+
+---
+
+**User's preferred language**: en
+
+**what currently exists?**
+The application is a full-stack game called DOXA: The Lost Galaxy.
+- **Backend:** A FastAPI server with endpoints for user data, game state, and Google OAuth callback. It connects to a MongoDB database.
+- **Frontend:** A React application featuring:
+    - A cinematic intro screen that sets the game's narrative.
+    - A main dashboard showing a customizable player character in a spaceship cockpit, ship stats, resources (Doxacoin, Diamandoxi, Energy), and navigation.
+    - A character creation/customization screen.
+    - An interactive, Stellaris-style star map () with pan/zoom, fog of war, and custom planet sprites loaded from a sprite sheet.
+    - A minigames page () hosting two fully playable games:
+        1.  : A classic arcade shooter.
+        2.  : A fast-paced tapping game.
+- **Integrations:** Google OAuth is set up for authentication. Placeholders for Stripe and Google AdSense exist.
+
+**Last working item**:
+- **Last item agent was working:** The agent was responding to the user's request to fix the errors. The agent identified and fixed a syntax error in  that was preventing the new custom planet sprites from rendering correctly. After successfully fixing this and verifying with a screenshot, the agent checked the backend logs and discovered a new critical error.
+- **Status:** BLOCKED
+- **Agent Testing Done:** N (Testing was about to begin)
+- **Which testing method agent to use?** backend testing agent
+- **User Testing Done:** N
+
+**All Pending/In progress Issue list**:
+- Issue 1: Backend session validation is failing. (P0)
+
+**Issues Detail:**
+- **Issue 1:**
+    - **Description:** The backend logs show a recurring error: . This is a critical issue that likely prevents user sessions from being created or validated correctly, blocking all authenticated actions like saving game progress, customizing characters, or claiming rewards.
+    - **Attempted fixes:** None. The agent just discovered this error.
+    - **Next debug checklist:**
+        1.  Examine the backend code in  that handles session creation and validation, especially the routes that are called after Google OAuth login.
+        2.  Check how the session token is being generated, stored, and retrieved.
+        3.  Verify that the frontend is sending the correct session token in the headers for authenticated requests.
+        4.  Use  to manually test the session-related endpoints to isolate the failure point.
+    - **Why fix this issue and what will be achieved with the fix?** Fixing this will restore the core functionality of the game, allowing players to log in, maintain a persistent state, and interact with backend features. The game is currently unplayable for authenticated users.
+    - **Status:** NOT STARTED
+    - **Is recurring issue?** Y
+    - **Should Test frontend/backend/both after fix?** backend
+    - **Blocked on other issue:** None
+
+**In progress Task List**:
+- **Task 1:** Make the application fully mobile-responsive.
+    - **Where to resume:** The agent created a  file and added some responsive Tailwind CSS classes to  and . However, the work is incomplete. The agent needs to add touch controls for the minigames and ensure all pages (especially the complex  and ) are usable on small screens. The file  was created but may need to be imported or its contents moved to .
+    - **What will be achieved with this?** A seamless and accessible user experience on mobile devices.
+    - **Status:** IN PROGRESS
+    - **Should Test frontend/backend/both after fix?** frontend
+    - **Blocked on something:** Blocked by Issue 1: Backend session validation is failing because testing mobile flows requires a stable login.
+
+**Upcoming and Future Tasks**
+- **Upcoming Tasks:**
+  - **P0:** Implement the remaining two minigames.
+  - **P1:** Implement the Season Pass UI () and backend logic.
+  - **P2:** Implement the Shipyard/Shop UI for purchasing upgrades and items.
+- **Future Tasks:**
+  - Integrate Stripe for real-money purchases.
+  - Integrate the Watch Ad to Earn feature using the Google AdSense playbook.
+  - Implement the ship upgrade system (backend logic and UI).
+  - Implement the optional Crew System.
+  - Build out online features like global leaderboards and events.
+
+**Completed work in this session**
+- **Recently completed:**
+  - **Game Re-theme:** Transformed the game into DOXA: The Lost Galaxy with a new narrative, cinematic intro, and purple/blue sci-fi UI.
+  - **Character Customization:** Built a system for players to create and customize a pixel-art commander sprite shown in a spaceship cockpit on the dashboard.
+  - **Interactive Star Map:** Created a Stellaris-style galaxy map with pan/zoom, orbiting planets, and a fog of war discovery mechanic.
+  - **Custom Planet Sprites:** Integrated a user-provided sprite sheet to render beautiful, unique planets on the star map, replacing the old emoji-based placeholders.
+  - **Space Invaders Minigame:** Developed a fully playable, retro Space Invaders game.
+  - **Planet Tapper Minigame:** Developed a fully playable, tapping game to destroy a planet.
+  - **UI/UX Refinements:** Significantly improved the character sprite's appearance and the star map's usability based on user feedback.
+
+**Earlier issues found/mentioned but not fixed**
+- **Issue 1:**  in frontend logs.
+  - **Debug checklist:** This is a low-priority warning from a dependency. It does not affect functionality. It can be ignored for now.
+  - **Why to solve this issue and what will be achieved with this?** Fixes a warning in the logs, no functional impact.
+  - **Should Test frontend/backend/both after fix:** frontend
+  - **Is recurring issue?** Y
+
+**Known issue recurrence from previous fork**
+- None.
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+- **Frontend:** React, Tailwind CSS, HTML5 Canvas API (for the interactive map and minigames),  game loops.
+- **Backend:** FastAPI, MongoDB (via  async driver), Pydantic models.
+- **Architecture:** Full-stack application with a decoupled frontend and backend, communicating via a REST API. Google OAuth2 for authentication.
+
+**key DB schema**
+- **users** collection:
+  - : string
+  - : string
+  - : object (stores customization like skin, hair, suit color, etc.)
+  - : object (stores resources like , , , claimed territories, etc.)
+
+**All files of reference**
+- : The interactive star map. Recently modified to use a sprite sheet, and was the source of the last fixed bug.
+- : The FastAPI server. Contains the logic for the session validation that is currently failing.
+- : The central UI hub, integrates many components like the cockpit view and character creator.
+- : The UI for player avatar customization.
+- : The first playable minigame.
+- : The second playable minigame.
+- : Newly created file for mobile responsiveness, which is an in-progress task.
+
+**Areas that need refactoring**:
+- The mobile styling in  should likely be integrated directly into  or component styles using Tailwind's responsive prefixes to avoid an extra stylesheet import and keep styles co-located.
+
+**key api endpoints**
+- : Initiates Google OAuth flow.
+- : Handles the redirect from Google.
+- : Fetches authenticated user data.
+- : Updates the user's character customization data.
+- : Endpoint for minigame rewards.
+- : Endpoint for claiming systems on the map.
+
+**Critical Info for New Agent**
+- **Project Pivot:** The project's scope has expanded significantly from a simple mining simulator to DOXA: The Lost Galaxy, a narrative-driven space exploration game. All new features must align with this new theme (sci-fi, exploration, pixel art, purple/blue neons).
+- **Current Blocker:** The most critical issue is the  backend error. No authenticated features will work until this is resolved. This MUST be the first priority.
+- **In-progress Feature:** Mobile responsiveness was started but is not complete. This is the next major task after the session bug is fixed.
+- **User Assets:** The user has provided a planet sprite sheet () which is now being used in the .
+
+**documents and test reports created in this job**
+- 
+- Test reports from previous iterations are located in , but the most recent test was a manual screenshot verification.
+
+**Last 10 User Messages and any pending HUMAN messages**
+1.  **please fix the errors**: The user's final request after the agent fixed the map but before the agent acknowledged the new backend error. This is the active, unresolved request.
+2.  **Fix the problem**: User's request prior to the agent fixing the  syntax error.
+3.  **Create the mobile version of the game**: The user initiated the mobile responsiveness task.
+4.  **Create another mini game, a tapping one...**: Request to create the Planet Destruction game.
+5.  **Recreate one of the mini games inspired in space invaders**: Request to create the Space Invaders game.
+6.  **Please refine the sprite looks, also make the map easier to use.**: Request that led to major UX/UI improvements on the character sprite and star map.
+7.  **Ok, the commander part... has to look something like this...**: Request to add the customizable commander in a cockpit view.
+8.  **Create a interactive map just like stellaris mobile game...**: Request to build the star map.
+9.  **Add to the game this: DOXA: The Lost Galaxy**: The major pivot request that redefined the game's theme and narrative.
+10. **It is possible to reach more closer to this? I want i little bit more exciting...**: Request to make the dashboard more visually engaging with animations.
+
+**Project Health Check:**
+- **Broken:** User authentication and session management is broken due to the  error on the backend. This blocks almost all gameplay.
+- **Mocked:** The AdSense integration and Stripe payments are not implemented; they are just placeholder UI elements.
+
+**3rd Party Integrations**
+- **Emergent-managed Google Auth:** In use for user login.
+- **Stripe:** Planned for payments. Requires implementation. A test key is available in the environment.
+- **Google AdSense:** Planned for watch-to-earn ads. Requires implementation.
+
+**Testing status**
+- **Testing agent used after significant changes:** NO (Agent has been using manual screenshot verification recently).
+- **Troubleshoot agent used after agent stuck in loop:** NO
+- **Test files created:** None.
+- **Known regressions:** User session handling is broken.
+
+**Credentials to test flow:**
+- The agent has a script to create a test user for accessing authenticated routes. Example: 
+
+**What agent forgot to execute**
+- The agent started the mobile version task but did not fully complete it. The task was interrupted by subsequent user requests and error-fixing. Touch controls for games and full responsiveness for all pages are still pending.</analysis>

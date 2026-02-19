@@ -10,7 +10,7 @@ import json
 from datetime import datetime
 
 class DoxaGameAPITester:
-    def __init__(self, base_url="https://doxa-energy-quest.preview.emergentagent.com/api"):
+    def __init__(self, base_url="https://doxa-explorer.preview.emergentagent.com/api"):
         self.base_url = base_url
         self.session_token = "test_session_1771473879289"  # From MongoDB setup
         self.user_id = "test-user-1771473879289"
@@ -178,7 +178,7 @@ class DoxaGameAPITester:
             200,
             data={
                 "package_id": "season_pass_premium",
-                "origin_url": "https://doxa-energy-quest.preview.emergentagent.com"
+                "origin_url": "https://doxa-explorer.preview.emergentagent.com"
             }
         )
         
