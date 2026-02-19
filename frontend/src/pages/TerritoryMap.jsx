@@ -32,13 +32,14 @@ const STAR_SYSTEMS = [
 const TerritoryMap = ({ user, setUser }) => {
   const navigate = useNavigate();
   const canvasRef = useRef(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [offset, setOffset] = useState({ x: 200, y: 100 });
   const [scale, setScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [selectedSystem, setSelectedSystem] = useState(null);
   const [systems, setSystems] = useState([]);
   const [hoveredSystem, setHoveredSystem] = useState(null);
+  const [showHelp, setShowHelp] = useState(false);
 
   useEffect(() => {
     // Generate random planets for each system
@@ -65,6 +66,21 @@ const TerritoryMap = ({ user, setUser }) => {
         size: 20 + Math.random() * 15
       };
     });
+  };
+
+  // Control functions
+  const zoomIn = () => setScale(prev => Math.min(2, prev + 0.2));
+  const zoomOut = () => setScale(prev => Math.max(0.5, prev - 0.2));
+  const resetView = () => {
+    setOffset({ x: 200, y: 100 });
+    setScale(1);
+  };
+  const centerOnSystem = (system) => {
+    setOffset({
+      x: 700 - system.x,
+      y: 450 - system.y
+    });
+    setSelectedSystem(system);
   };
 
   const drawMap = () => {
@@ -307,26 +323,137 @@ const TerritoryMap = ({ user, setUser }) => {
             onWheel={handleWheel}
           />
 
-          {/* Controls */}
-          <div className="absolute top-4 left-4 space-y-2">
-            <div className="pixel-card p-3" style={{ borderColor: '#a855f7' }}>
-              <p className="text-xs mb-2" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>CONTROLS</p>
-              <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>DRAG: PAN MAP</p>
-              <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>SCROLL: ZOOM</p>
-              <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>CLICK: SELECT</p>
+          {/* Top Controls Bar */}
+          <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+            {/* Left: System List */}
+            <div className="pixel-card p-3" style={{ borderColor: '#a855f7', maxWidth: '300px' }}>
+              <p className="text-sm mb-2" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>STAR SYSTEMS</p>
+              <div className="space-y-1 max-h-40 overflow-y-auto">
+                {systems.map(sys => (
+                  <button
+                    key={sys.id}
+                    onClick={() => centerOnSystem(sys)}
+                    className="w-full text-left px-2 py-1 text-xs hover:bg-[#a855f7] hover:bg-opacity-20 transition-colors border-2 border-transparent"
+                    style={{ 
+                      fontFamily: 'VT323, monospace',
+                      borderColor: selectedSystem?.id === sys.id ? '#a855f7' : 'transparent',
+                      color: sys.discovered ? '#10b981' : '#666'
+                    }}
+                  >
+                    {sys.discovered ? '✓' : '?'} {sys.name}
+                  </button>
+                ))}
+              </div>
             </div>
 
+            {/* Center: Title & Help */}
+            <div className="text-center">
+              <h1 className="text-2xl mb-2" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                STAR MAP
+              </h1>
+              <button
+                onClick={() => setShowHelp(!showHelp)}
+                className="pixel-btn text-xs"
+                style={{ background: '#60a5fa', color: '#000' }}
+              >
+                {showHelp ? 'HIDE' : 'SHOW'} HELP
+              </button>
+            </div>
+
+            {/* Right: Resources */}
             <div className="pixel-card p-3" style={{ borderColor: '#60a5fa' }}>
-              <p className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>YOUR DOXACOIN: {user?.balance?.coins || 0}</p>
+              <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>YOUR BALANCE</p>
+              <p className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
+                {user?.balance?.coins || 0} DXC
+              </p>
+              <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>
+                {systems.filter(s => s.discovered).length} / {systems.length} EXPLORED
+              </p>
             </div>
           </div>
 
-          {/* Zoom indicator */}
-          <div className="absolute top-4 right-4">
-            <div className="pixel-card p-3" style={{ borderColor: '#fbbf24' }}>
-              <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>ZOOM: {Math.round(scale * 100)}%</p>
+          {/* Help Overlay */}
+          {showHelp && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-70 z-20">
+              <div className="pixel-card p-6 max-w-2xl" style={{ borderColor: '#a855f7' }}>
+                <h2 className="text-xl mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                  HOW TO NAVIGATE
+                </h2>
+                <div className="space-y-3" style={{ fontFamily: 'VT323, monospace', fontSize: '18px' }}>
+                  <p>🖱️ <strong>DRAG MAP:</strong> Click and drag to pan around</p>
+                  <p>🔍 <strong>ZOOM:</strong> Use scroll wheel or buttons below</p>
+                  <p>🎯 <strong>SELECT SYSTEM:</strong> Click on any star system</p>
+                  <p>📍 <strong>QUICK JUMP:</strong> Click system name in list to center</p>
+                  <p>✨ <strong>CLAIM SYSTEM:</strong> Select and click EXPLORE button</p>
+                  <p>🌍 <strong>PLANETS:</strong> Each system has unique random planets</p>
+                </div>
+                <button
+                  onClick={() => setShowHelp(false)}
+                  className="pixel-btn mt-6 w-full"
+                  style={{ background: 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)', color: '#fff' }}
+                >
+                  GOT IT!
+                </button>
+              </div>
             </div>
+          )}
+
+          {/* Bottom Controls */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4">
+            <button
+              onClick={zoomOut}
+              className="pixel-btn"
+              style={{ background: '#fbbf24', color: '#000', width: '60px', height: '60px', fontSize: '24px' }}
+            >
+              -
+            </button>
+            
+            <div className="pixel-card px-6 py-3" style={{ borderColor: '#fbbf24' }}>
+              <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive' }}>
+                {Math.round(scale * 100)}%
+              </p>
+            </div>
+            
+            <button
+              onClick={zoomIn}
+              className="pixel-btn"
+              style={{ background: '#fbbf24', color: '#000', width: '60px', height: '60px', fontSize: '24px' }}
+            >
+              +
+            </button>
+            
+            <button
+              onClick={resetView}
+              className="pixel-btn"
+              style={{ background: '#10b981', color: '#fff' }}
+            >
+              RESET VIEW
+            </button>
           </div>
+
+          {/* Hover Tooltip */}
+          {hoveredSystem && !selectedSystem && (
+            <div 
+              className="absolute pixel-card p-3 pointer-events-none"
+              style={{ 
+                left: '50%',
+                top: '20%',
+                transform: 'translateX(-50%)',
+                borderColor: '#a855f7',
+                background: 'rgba(26, 26, 46, 0.95)'
+              }}
+            >
+              <p className="text-lg mb-1" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                {hoveredSystem.name}
+              </p>
+              <p className="text-sm" style={{ fontFamily: 'VT323, monospace', color: hoveredSystem.discovered ? '#10b981' : '#fbbf24' }}>
+                {hoveredSystem.discovered ? '✓ CLAIMED' : `${hoveredSystem.cost} DXC TO EXPLORE`}
+              </p>
+              <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>
+                CLICK TO VIEW DETAILS
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Side Panel */}
