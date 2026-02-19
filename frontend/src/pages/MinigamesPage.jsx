@@ -4,14 +4,15 @@ import axios from "axios";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import SpaceInvadersGame from "@/components/SpaceInvadersGame";
+import PlanetDestructionGame from "@/components/PlanetDestructionGame";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const MINIGAMES = [
   { id: 'space_invaders', name: 'SPACE INVADERS', icon: '👾', maxScore: 1000, description: 'DEFEND THE GALAXY', playable: true },
+  { id: 'planet_destruction', name: 'PLANET DESTRUCTION', icon: '💥', maxScore: 1500, description: 'TAP TO DESTROY', playable: true },
   { id: 'asteroid_dodger', name: 'ASTEROID DODGER', icon: '☄️', maxScore: 800, description: 'DODGE AND SURVIVE', playable: false },
-  { id: 'planet_collector', name: 'PLANET COLLECTOR', icon: '🌍', maxScore: 600, description: 'COLLECT PLANETS', playable: false },
   { id: 'energy_runner', name: 'ENERGY RUNNER', icon: '⚡', maxScore: 900, description: 'RUN AND COLLECT', playable: false }
 ];
 
@@ -131,6 +132,10 @@ const MinigamesPage = ({ user, setUser }) => {
               
               {selectedGame.id === 'space_invaders' && playing && (
                 <SpaceInvadersGame onGameEnd={endGame} />
+              )}
+              
+              {selectedGame.id === 'planet_destruction' && playing && (
+                <PlanetDestructionGame onGameEnd={endGame} />
               )}
               
               {!playing && score > 0 && (
