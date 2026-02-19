@@ -250,20 +250,37 @@ async def submit_minigame_score(score_data: MinigameScoreCreate, current_user: U
 @api_router.post("/game/territory/claim")
 async def claim_territory(territory_req: TerritoryClaimRequest, current_user: User = Depends(get_current_user)):
     """Claim a new territory"""
+    # Define valid territories and costs
+    VALID_TERRITORIES = {
+        "alpha_centauri": 500,
+        "proxima_b": 800,
+        "kepler_452b": 1200,
+        "trappist_1e": 2000,
+        "betelgeuse": 3500,
+        "andromeda": 5000
+    }
+    
+    # Validate territory ID
+    if territory_req.territory_id not in VALID_TERRITORIES:
+        raise HTTPException(status_code=400, detail="Invalid territory ID")
+    
     # Check if already claimed
     if territory_req.territory_id in current_user.territories:
         raise HTTPException(status_code=400, detail="Territory already claimed")
     
-    # Cost: 500 coins
-    if current_user.balance.get("coins", 0) < 500:
-        raise HTTPException(status_code=400, detail="Insufficient coins")
+    # Get cost for this territory
+    cost = VALID_TERRITORIES[territory_req.territory_id]
+    
+    # Check if user has enough coins
+    if current_user.balance.get("coins", 0) < cost:
+        raise HTTPException(status_code=400, detail=f"Insufficient coins. Need {cost} coins")
     
     # Claim territory
     await db.users.update_one(
         {"user_id": current_user.user_id},
         {
             "$push": {"territories": territory_req.territory_id},
-            "$inc": {"balance.coins": -500}
+            "$inc": {"balance.coins": -cost}
         }
     )
     
