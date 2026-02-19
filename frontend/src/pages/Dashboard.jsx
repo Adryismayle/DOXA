@@ -4,8 +4,8 @@ import axios from "axios";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import AdRewardButton from "@/components/AdRewardButton";
-import CockpitView from "@/components/CockpitView";
-import CharacterCreator from "@/components/CharacterCreator";
+import ShipView from "@/components/ShipView";
+import ShipSelector from "@/components/ShipSelector";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
