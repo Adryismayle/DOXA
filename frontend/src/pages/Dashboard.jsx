@@ -199,17 +199,13 @@ const Dashboard = ({ user, setUser }) => {
                 </div>
               ) : (
                 <div className="text-center py-12">
-                  <div className="text-6xl mb-4">🛸</div>
-                  <p className="text-xl mb-6" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>
-                    NO MODULES INSTALLED
+                  <div className="text-6xl mb-4">🚀</div>
+                  <p className="text-xl mb-2" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }}>
+                    COMING SOON
                   </p>
-                  <button
-                    onClick={() => navigate('/shop')}
-                    className="pixel-btn"
-                    style={{ background: 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)', color: '#fff' }}
-                  >
-                    VISIT SHIPYARD
-                  </button>
+                  <p className="text-lg mb-6" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>
+                    Ship upgrades are under development
+                  </p>
                 </div>
               )}
             </div>
