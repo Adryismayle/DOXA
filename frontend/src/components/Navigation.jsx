@@ -11,21 +11,21 @@ const Navigation = ({ user }) => {
   const handleLogout = async () => {
     try {
       await axios.post(`${API}/auth/logout`);
-      toast.success('Logged out successfully');
+      toast.success('Transmission ended');
       navigate('/');
     } catch (error) {
       console.error('Logout error:', error);
-      toast.error('Failed to logout');
+      toast.error('Failed to disconnect');
     }
   };
 
   return (
-    <nav className="relative z-20 border-b-4 border-[#00ff9f] bg-[#1a1a2e]">
+    <nav className="relative z-20 border-b-4 bg-[#1a1a2e]" style={{ borderColor: '#a855f7' }}>
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div 
-            className="text-2xl cursor-pointer hover:text-[#00ffff] transition-colors"
-            style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}
+            className="text-2xl cursor-pointer hover:text-[#60a5fa] transition-colors"
+            style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7', textShadow: '0 0 10px rgba(168, 85, 247, 0.6)' }}
             onClick={() => navigate('/dashboard')}
             data-testid="nav-logo"
           >
@@ -35,51 +35,51 @@ const Navigation = ({ user }) => {
           <div className="hidden md:flex items-center gap-6" style={{ fontFamily: 'VT323, monospace', fontSize: '20px' }}>
             <button 
               onClick={() => navigate('/dashboard')}
-              className="hover:text-[#00ffff] transition-colors"
+              className="hover:text-[#a855f7] transition-colors"
               data-testid="nav-dashboard"
             >
-              DASHBOARD
+              COMMAND CENTER
             </button>
             <button 
               onClick={() => navigate('/minigames')}
-              className="hover:text-[#00ffff] transition-colors"
+              className="hover:text-[#a855f7] transition-colors"
               data-testid="nav-minigames"
             >
-              MINIGAMES
+              TRAINING SIMS
             </button>
             <button 
               onClick={() => navigate('/territory')}
-              className="hover:text-[#00ffff] transition-colors"
+              className="hover:text-[#a855f7] transition-colors"
               data-testid="nav-territory"
             >
-              TERRITORY
+              STAR MAP
             </button>
             <button 
               onClick={() => navigate('/season-pass')}
-              className="hover:text-[#00ffff] transition-colors"
+              className="hover:text-[#a855f7] transition-colors"
               data-testid="nav-season-pass"
             >
-              SEASON PASS
+              EXPLORER PASS
             </button>
             <button 
               onClick={() => navigate('/shop')}
-              className="hover:text-[#00ffff] transition-colors"
+              className="hover:text-[#a855f7] transition-colors"
               data-testid="nav-shop"
             >
-              SHOP
+              SHIPYARD
             </button>
           </div>
           
           <div className="flex items-center gap-4">
-            <span className="text-lg" style={{ fontFamily: 'VT323, monospace', color: '#00ff9f' }}>
-              {user?.name}
+            <span className="text-lg" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>
+              CMDR: {user?.name?.split(' ')[0]?.toUpperCase()}
             </span>
             <button
               onClick={handleLogout}
               className="pixel-btn pixel-btn-danger text-sm"
               data-testid="logout-button"
             >
-              LOGOUT
+              DISCONNECT
             </button>
           </div>
         </div>
