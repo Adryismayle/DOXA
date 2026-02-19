@@ -67,36 +67,36 @@ const Dashboard = ({ user, setUser }) => {
       <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
         {/* Header with Power Stats */}
         <div className="mb-6">
-          <div className="pixel-card">
+          <div className="pixel-card glow-pulse">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {/* Commander Info */}
               <div className="text-center md:text-left">
                 <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>COMMANDER</p>
-                <h2 className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                <h2 className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
                   {user?.name?.split(' ')[0]?.toUpperCase() || 'PLAYER'}
                 </h2>
               </div>
               
               {/* Mining Power */}
-              <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>MINING POWER</p>
-                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }} data-testid="total-mining-power">
+              <div className="text-center power-surge">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>⚡ MINING POWER ⚡</p>
+                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }} data-testid="total-mining-power">
                   {totalMiningPower}
                 </p>
               </div>
               
               {/* Coins/Hour */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>COINS/HOUR</p>
-                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ff9f' }}>💰 COINS/HOUR 💰</p>
+                <p className="text-4xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
                   +{coinsPerHour}
                 </p>
               </div>
               
               {/* Active Miners */}
               <div className="text-center">
-                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>ACTIVE RIGS</p>
-                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>🏭 ACTIVE RIGS 🏭</p>
+                <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
                   {user?.miners?.length || 0}
                 </p>
               </div>
@@ -128,18 +128,30 @@ const Dashboard = ({ user, setUser }) => {
                   {user.miners.map((miner, index) => (
                     <div 
                       key={index}
-                      className="border-4 border-[#00ff9f] p-3 text-center hover:border-[#00ffff] transition-colors"
+                      className="border-4 border-[#00ff9f] p-3 text-center hover:border-[#00ffff] transition-colors mining-active glow-pulse"
+                      style={{
+                        background: 'linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%)',
+                        boxShadow: '0 0 15px rgba(0, 255, 159, 0.3), inset 0 0 10px rgba(0, 255, 159, 0.1)'
+                      }}
                       data-testid={`miner-slot-${index}`}
                     >
-                      <div className="text-4xl mb-2">
+                      <div className="text-5xl mb-2 mining-active">
                         {miner.type === 'basic' ? '🔧' : miner.type === 'advanced' ? '⚙️' : '🚀'}
                       </div>
-                      <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace' }}>
+                      <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>
                         {miner.type.toUpperCase()}
                       </p>
-                      <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
-                        PWR: {miner.power}
-                      </p>
+                      <div className="flex items-center justify-center gap-1">
+                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>PWR:</span>
+                        <p className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                          {miner.power}
+                        </p>
+                      </div>
+                      {/* Mining status indicator */}
+                      <div className="mt-2 flex items-center justify-center gap-1">
+                        <div className="w-2 h-2 bg-[#00ff9f] rounded-full blink"></div>
+                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#00ff9f' }}>MINING</span>
+                      </div>
                     </div>
                   ))}
                   
@@ -147,11 +159,16 @@ const Dashboard = ({ user, setUser }) => {
                   {[...Array(Math.max(0, 8 - (user?.miners?.length || 0)))].map((_, i) => (
                     <div 
                       key={`empty-${i}`}
-                      className="border-4 border-[#333] p-3 text-center opacity-30"
+                      className="border-4 border-[#333] p-3 text-center opacity-30 hover:opacity-50 hover:border-[#00ff9f] transition-all cursor-pointer"
+                      onClick={() => navigate('/shop')}
                       data-testid={`empty-slot-${i}`}
+                      style={{
+                        background: 'linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%)'
+                      }}
                     >
                       <div className="text-4xl mb-2">📦</div>
                       <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>EMPTY SLOT</p>
+                      <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>CLICK TO ADD</p>
                     </div>
                   ))}
                 </div>
@@ -175,41 +192,56 @@ const Dashboard = ({ user, setUser }) => {
           {/* Resources Panel (Right - 1 column) */}
           <div className="space-y-6">
             {/* Coins */}
-            <div className="pixel-card" data-testid="coins-display">
+            <div className="pixel-card glow-pulse" data-testid="coins-display" style={{
+              background: 'linear-gradient(135deg, #2a1a0e 0%, #1a1a2e 100%)',
+              borderColor: '#ffd700'
+            }}>
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>COINS</p>
-                  <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>💰 COINS 💰</p>
+                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
                     {user?.balance?.coins || 0}
                   </p>
                 </div>
-                <div className="text-5xl coin-spin">💰</div>
+                <div className="text-6xl coin-spin">💰</div>
               </div>
             </div>
             
             {/* Gems */}
-            <div className="pixel-card" data-testid="gems-display">
+            <div className="pixel-card glow-pulse" data-testid="gems-display" style={{
+              background: 'linear-gradient(135deg, #2a0e2a 0%, #1a1a2e 100%)',
+              borderColor: '#ff006e'
+            }}>
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ff006e' }}>GEMS</p>
-                  <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ff006e' }}>💎 GEMS 💎</p>
+                  <p className="text-5xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
                     {user?.balance?.gems || 0}
                   </p>
                 </div>
-                <div className="text-5xl">💎</div>
+                <div className="text-6xl mining-active">💎</div>
               </div>
             </div>
             
             {/* Energy */}
-            <div className="pixel-card" data-testid="energy-display">
-              <p className="text-sm mb-2" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>ENERGY</p>
-              <div className="energy-bar mb-2">
+            <div className="pixel-card glow-pulse" data-testid="energy-display" style={{
+              background: 'linear-gradient(135deg, #0e2a2a 0%, #1a1a2e 100%)',
+              borderColor: '#00ffff'
+            }}>
+              <p className="text-sm mb-2" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>⚡ ENERGY ⚡</p>
+              <div className="energy-bar mb-2" style={{
+                height: '32px',
+                boxShadow: '0 0 10px rgba(0, 255, 255, 0.3)'
+              }}>
                 <div 
                   className="energy-fill"
-                  style={{ width: `${Math.min((user?.balance?.energy || 0) / 10, 100)}%` }}
+                  style={{ 
+                    width: `${Math.min((user?.balance?.energy || 0) / 10, 100)}%`,
+                    boxShadow: '0 0 15px rgba(0, 255, 255, 0.8)'
+                  }}
                 ></div>
               </div>
-              <p className="text-2xl" style={{ fontFamily: 'VT323, monospace' }}>
+              <p className="text-3xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
                 {user?.balance?.energy || 0} / 1000
               </p>
             </div>
