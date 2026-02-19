@@ -3,15 +3,16 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
+import SpaceInvadersGame from "@/components/SpaceInvadersGame";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const MINIGAMES = [
-  { id: 'space_shooter', name: 'SPACE SHOOTER', icon: '🚀', maxScore: 1000, description: 'BLAST ASTEROIDS' },
-  { id: 'asteroid_dodger', name: 'ASTEROID DODGER', icon: '☄️', maxScore: 800, description: 'DODGE AND SURVIVE' },
-  { id: 'planet_collector', name: 'PLANET COLLECTOR', icon: '🌍', maxScore: 600, description: 'COLLECT PLANETS' },
-  { id: 'energy_runner', name: 'ENERGY RUNNER', icon: '⚡', maxScore: 900, description: 'RUN AND COLLECT' }
+  { id: 'space_invaders', name: 'SPACE INVADERS', icon: '👾', maxScore: 1000, description: 'DEFEND THE GALAXY', playable: true },
+  { id: 'asteroid_dodger', name: 'ASTEROID DODGER', icon: '☄️', maxScore: 800, description: 'DODGE AND SURVIVE', playable: false },
+  { id: 'planet_collector', name: 'PLANET COLLECTOR', icon: '🌍', maxScore: 600, description: 'COLLECT PLANETS', playable: false },
+  { id: 'energy_runner', name: 'ENERGY RUNNER', icon: '⚡', maxScore: 900, description: 'RUN AND COLLECT', playable: false }
 ];
 
 const MinigamesPage = ({ user, setUser }) => {
@@ -21,35 +22,22 @@ const MinigamesPage = ({ user, setUser }) => {
   const [score, setScore] = useState(0);
 
   const startGame = (game) => {
+    if (!game.playable) {
+      toast.info('This game is coming soon!');
+      return;
+    }
     setSelectedGame(game);
     setPlaying(true);
     setScore(0);
-    
-    // Simulate gameplay - score increases over time
-    const gameInterval = setInterval(() => {
-      setScore(prev => {
-        const newScore = prev + Math.floor(Math.random() * 50) + 10;
-        if (newScore >= game.maxScore) {
-          clearInterval(gameInterval);
-          endGame(game, game.maxScore);
-          return game.maxScore;
-        }
-        return newScore;
-      });
-    }, 500);
-
-    // Auto-end game after 10 seconds
-    setTimeout(() => {
-      clearInterval(gameInterval);
-    }, 10000);
   };
 
-  const endGame = async (game, finalScore) => {
+  const endGame = async (finalScore, won) => {
     setPlaying(false);
+    setScore(finalScore);
     
     try {
       const response = await axios.post(`${API}/game/minigame/score`, {
-        game_type: game.id,
+        game_type: selectedGame.id,
         score: finalScore
       });
       
@@ -59,11 +47,11 @@ const MinigamesPage = ({ user, setUser }) => {
       const userResponse = await axios.get(`${API}/auth/me`);
       setUser(userResponse.data);
       
-      // Reset after 2 seconds
+      // Reset after 3 seconds
       setTimeout(() => {
         setSelectedGame(null);
         setScore(0);
-      }, 2000);
+      }, 3000);
     } catch (error) {
       console.error('Failed to submit score:', error);
       toast.error('Failed to save score');
@@ -97,72 +85,59 @@ const MinigamesPage = ({ user, setUser }) => {
               <div 
                 key={game.id} 
                 className="pixel-card cursor-pointer hover:scale-105 transition-transform"
+                style={{ borderColor: game.playable ? '#a855f7' : '#666' }}
                 data-testid={`game-card-${game.id}`}
               >
                 <div className="text-center">
                   <div className="text-7xl mb-4">{game.icon}</div>
                   <h3 
                     className="text-xl mb-2"
-                    style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}
+                    style={{ fontFamily: 'Press Start 2P, cursive', color: game.playable ? '#a855f7' : '#666' }}
                   >
                     {game.name}
                   </h3>
                   <p className="text-lg mb-4" style={{ fontFamily: 'VT323, monospace' }}>
                     {game.description}
                   </p>
-                  <p className="text-md mb-6" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>
+                  <p className="text-md mb-6" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>
                     MAX SCORE: {game.maxScore}
                   </p>
                   <button
                     onClick={() => startGame(game)}
-                    className="pixel-btn pixel-btn-primary"
+                    className="pixel-btn"
+                    style={{ 
+                      background: game.playable 
+                        ? 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)' 
+                        : '#444',
+                      color: '#fff'
+                    }}
                     data-testid={`play-${game.id}-button`}
                   >
-                    PLAY NOW
+                    {game.playable ? 'PLAY NOW' : 'COMING SOON'}
                   </button>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="pixel-card max-w-2xl mx-auto">
+          <div className="pixel-card max-w-4xl mx-auto" style={{ borderColor: '#a855f7' }}>
             <div className="text-center">
               <h2 
                 className="text-2xl mb-6"
-                style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}
+                style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}
               >
                 {selectedGame.name}
               </h2>
               
-              {playing ? (
-                <div>
-                  <div className="text-8xl mb-6 animate-bounce">{selectedGame.icon}</div>
-                  <div className="mb-6">
-                    <p className="text-lg mb-2" style={{ fontFamily: 'VT323, monospace' }}>SCORE</p>
-                    <p 
-                      className="text-6xl"
-                      style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}
-                      data-testid="game-score"
-                    >
-                      {score}
-                    </p>
-                  </div>
-                  <p className="text-xl blink" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>
-                    PLAYING...
-                  </p>
-                  <button
-                    onClick={() => endGame(selectedGame, score)}
-                    className="pixel-btn pixel-btn-danger mt-6"
-                    data-testid="end-game-button"
-                  >
-                    END GAME
-                  </button>
-                </div>
-              ) : (
+              {selectedGame.id === 'space_invaders' && playing && (
+                <SpaceInvadersGame onGameEnd={endGame} />
+              )}
+              
+              {!playing && score > 0 && (
                 <div>
                   <div className="text-8xl mb-6">✅</div>
                   <p className="text-2xl mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
-                    GAME COMPLETE!
+                    MISSION COMPLETE!
                   </p>
                   <p className="text-4xl mb-2" style={{ fontFamily: 'VT323, monospace' }}>
                     FINAL SCORE: {score}
