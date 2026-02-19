@@ -55,17 +55,16 @@ const CinematicIntro = ({ onComplete }) => {
         </div>
 
         <div className="relative z-10 text-center pixel-fade-in">
-          <h1 
-            className="text-6xl md:text-8xl mb-12 pixel-text-shadow glow-pulse"
+          <img 
+            src="/doxa-logo.png" 
+            alt="DOXA"
+            className="w-64 sm:w-80 md:w-96 lg:w-[420px] mx-auto mb-8 glow-pulse"
             style={{ 
-              fontFamily: 'Press Start 2P, cursive', 
-              color: '#a855f7',
-              textShadow: '0 0 30px rgba(168, 85, 247, 0.8)'
+              filter: 'drop-shadow(0 0 40px rgba(96, 165, 250, 0.8))',
+              imageRendering: 'auto'
             }}
-            data-testid="doxa-title"
-          >
-            DOXA
-          </h1>
+            data-testid="doxa-logo"
+          />
           
           <p className="text-2xl md:text-3xl mb-16" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>
             THE LOST GALAXY
