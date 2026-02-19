@@ -1,20 +1,52 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 const PlanetDestructionGame = ({ onGameEnd }) => {
   const canvasRef = useRef(null);
+  const containerRef = useRef(null);
   const [gameState, setGameState] = useState('playing'); // playing, won, lost
   const [health, setHealth] = useState(100);
   const [clicks, setClicks] = useState(0);
   const [timeLeft, setTimeLeft] = useState(30);
   const [damageEffects, setDamageEffects] = useState([]);
+  const [canvasSize, setCanvasSize] = useState({ width: 700, height: 600 });
+  const [isMobile, setIsMobile] = useState(false);
+  
   const gameRef = useRef({
     planet: { x: 350, y: 300, radius: 120 },
     particles: [],
     cracks: [],
     animationId: null,
     explosionPhase: 0,
-    shakeIntensity: 0
+    shakeIntensity: 0,
+    scale: 1
   });
+
+  // Detect mobile and set canvas size
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      
+      if (containerRef.current) {
+        const containerWidth = containerRef.current.offsetWidth - 32; // padding
+        const maxWidth = Math.min(containerWidth, 700);
+        const scale = maxWidth / 700;
+        const newHeight = 600 * scale;
+        
+        setCanvasSize({ width: maxWidth, height: newHeight });
+        gameRef.current.scale = scale;
+        gameRef.current.planet = {
+          x: 350 * scale,
+          y: 300 * scale,
+          radius: 120 * scale
+        };
+      }
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -41,7 +73,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       }
       clearInterval(timerInterval);
     };
-  }, [gameState]);
+  }, [gameState, canvasSize]);
 
   const gameLoop = () => {
     const canvas = canvasRef.current;
@@ -53,20 +85,24 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
     gameRef.current.animationId = requestAnimationFrame(gameLoop);
   };
 
-  const handleClick = (e) => {
+  // Handle both click and touch
+  const handleInteraction = useCallback((clientX, clientY) => {
     if (gameState !== 'playing' || health <= 0) return;
 
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const scaleX = canvasSize.width / rect.width;
+    const scaleY = canvasSize.height / rect.height;
+    
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
 
     const game = gameRef.current;
     const dx = x - game.planet.x;
     const dy = y - game.planet.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
 
-    // Check if click is on planet
+    // Check if click/tap is on planet
     if (distance <= game.planet.radius) {
       const damage = 2; // 2% damage per click
       const newHealth = Math.max(0, health - damage);
@@ -74,9 +110,10 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       setClicks(prev => prev + 1);
 
       // Add damage effect
-      setDamageEffects(prev => [...prev, { x, y, id: Date.now() }]);
+      const effectId = Date.now() + Math.random();
+      setDamageEffects(prev => [...prev, { x, y, id: effectId }]);
       setTimeout(() => {
-        setDamageEffects(prev => prev.filter(e => e.id !== Date.now()));
+        setDamageEffects(prev => prev.filter(e => e.id !== effectId));
       }, 300);
 
       // Add crack
@@ -84,7 +121,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
         x: dx,
         y: dy,
         angle: Math.random() * Math.PI * 2,
-        length: 20 + Math.random() * 40
+        length: (20 + Math.random() * 40) * game.scale
       });
 
       // Add particles
@@ -92,37 +129,58 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
         game.particles.push({
           x,
           y,
-          vx: (Math.random() - 0.5) * 8,
-          vy: (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 8 * game.scale,
+          vy: (Math.random() - 0.5) * 8 * game.scale,
           life: 30,
           color: ['#ff6b4a', '#ffa500', '#ffff00', '#ff006e'][Math.floor(Math.random() * 4)]
         });
       }
 
       // Screen shake
-      game.shakeIntensity = 5;
+      game.shakeIntensity = 5 * game.scale;
+
+      // Vibrate on mobile
+      if (navigator.vibrate) {
+        navigator.vibrate(30);
+      }
 
       // Check win condition
       if (newHealth <= 0) {
         game.explosionPhase = 1;
         setGameState('won');
+        if (navigator.vibrate) {
+          navigator.vibrate([100, 50, 100, 50, 200]);
+        }
       }
+    }
+  }, [gameState, health, canvasSize]);
+
+  const handleClick = (e) => {
+    handleInteraction(e.clientX, e.clientY);
+  };
+
+  const handleTouch = (e) => {
+    e.preventDefault();
+    const touch = e.touches[0] || e.changedTouches[0];
+    if (touch) {
+      handleInteraction(touch.clientX, touch.clientY);
     }
   };
 
   const draw = (ctx) => {
     const game = gameRef.current;
+    const scale = game.scale;
 
     // Clear canvas
     ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, 700, 600);
+    ctx.fillRect(0, 0, canvasSize.width, canvasSize.height);
 
     // Draw stars
     for (let i = 0; i < 100; i++) {
-      const x = (i * 137) % 700;
-      const y = (i * 193) % 600;
+      const x = (i * 137) % canvasSize.width;
+      const y = (i * 193) % canvasSize.height;
       ctx.fillStyle = `rgba(255, 255, 255, ${0.2 + Math.random() * 0.3})`;
-      ctx.fillRect(x, y, 2, 2);
+      ctx.fillRect(x, y, 2 * scale, 2 * scale);
     }
 
     // Apply screen shake
@@ -150,13 +208,13 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
     game.particles = game.particles.filter(p => {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.2; // gravity
+      p.vy += 0.2 * scale; // gravity
       p.life--;
 
       if (p.life > 0) {
         ctx.fillStyle = p.color;
         ctx.globalAlpha = p.life / 30;
-        ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
+        ctx.fillRect(p.x - 3 * scale, p.y - 3 * scale, 6 * scale, 6 * scale);
         ctx.globalAlpha = 1;
         return true;
       }
@@ -164,24 +222,24 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
     });
 
     // Draw damage effects
+    const fontSize = Math.max(16, 24 * scale);
+    ctx.font = `bold ${fontSize}px "Press Start 2P"`;
+    ctx.textAlign = 'center';
     damageEffects.forEach(effect => {
       ctx.fillStyle = '#ff006e';
-      ctx.font = 'bold 24px "Press Start 2P"';
-      ctx.textAlign = 'center';
-      ctx.fillText('-2%', effect.x, effect.y - 20);
+      ctx.fillText('-2%', effect.x, effect.y - 20 * scale);
     });
   };
 
   const drawPlanet = (ctx, game, currentHealth) => {
     const planet = game.planet;
+    const scale = game.scale;
     
-    // Planet base colors based on health
     const healthPercent = currentHealth / 100;
     const baseColor = healthPercent > 0.7 ? '#e8744f' : 
                      healthPercent > 0.4 ? '#ff4500' : 
                      '#8b0000';
     
-    // Planet body - layered circles for depth
     ctx.save();
     
     // Outer glow
@@ -204,12 +262,12 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
     ctx.arc(planet.x, planet.y, planet.radius, 0, Math.PI * 2);
     ctx.fill();
 
-    // Surface details - darker spots
+    // Surface details
     ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
     for (let i = 0; i < 8; i++) {
       const angle = (i / 8) * Math.PI * 2;
       const dist = planet.radius * 0.4;
-      const size = 15 + Math.random() * 15;
+      const size = (15 + Math.random() * 15) * scale;
       ctx.beginPath();
       ctx.arc(
         planet.x + Math.cos(angle) * dist,
@@ -221,25 +279,19 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       ctx.fill();
     }
 
-    // Lava flows - orange/yellow streaks
+    // Lava flows
     ctx.strokeStyle = '#ffa500';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3 * scale;
     for (let i = 0; i < 5; i++) {
       const angle = (i / 5) * Math.PI * 2 + Date.now() * 0.0001;
       ctx.beginPath();
-      ctx.arc(
-        planet.x,
-        planet.y,
-        planet.radius * 0.7,
-        angle,
-        angle + 0.5
-      );
+      ctx.arc(planet.x, planet.y, planet.radius * 0.7, angle, angle + 0.5);
       ctx.stroke();
     }
 
     // Draw cracks
     ctx.strokeStyle = '#000';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3 * scale;
     game.cracks.forEach(crack => {
       ctx.beginPath();
       ctx.moveTo(planet.x + crack.x, planet.y + crack.y);
@@ -250,16 +302,16 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       ctx.stroke();
     });
 
-    // Highlight/shine
+    // Highlight
     const highlight = ctx.createRadialGradient(
-      planet.x - 30, planet.y - 30, 10,
-      planet.x - 30, planet.y - 30, 60
+      planet.x - 30 * scale, planet.y - 30 * scale, 10 * scale,
+      planet.x - 30 * scale, planet.y - 30 * scale, 60 * scale
     );
     highlight.addColorStop(0, 'rgba(255, 200, 100, 0.4)');
     highlight.addColorStop(1, 'transparent');
     ctx.fillStyle = highlight;
     ctx.beginPath();
-    ctx.arc(planet.x - 30, planet.y - 30, 60, 0, Math.PI * 2);
+    ctx.arc(planet.x - 30 * scale, planet.y - 30 * scale, 60 * scale, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -267,9 +319,9 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
 
   const drawExplosion = (ctx, game) => {
     const planet = game.planet;
+    const scale = game.scale;
     game.explosionPhase += 0.05;
 
-    // Multiple explosion rings
     for (let i = 0; i < 5; i++) {
       const phase = game.explosionPhase - i * 0.2;
       if (phase > 0) {
@@ -283,7 +335,6 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       }
     }
 
-    // Explosion particles
     if (game.explosionPhase < 2) {
       for (let i = 0; i < 50; i++) {
         const angle = (i / 50) * Math.PI * 2;
@@ -292,7 +343,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
         const y = planet.y + Math.sin(angle) * dist;
         
         ctx.fillStyle = i % 2 === 0 ? '#ff6b4a' : '#ffff00';
-        ctx.fillRect(x - 4, y - 4, 8, 8);
+        ctx.fillRect(x - 4 * scale, y - 4 * scale, 8 * scale, 8 * scale);
       }
     }
   };
@@ -303,9 +354,8 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
         cancelAnimationFrame(gameRef.current.animationId);
       }
       
-      // Calculate score based on time and clicks
       const timeBonus = timeLeft * 10;
-      const clickPenalty = Math.max(0, clicks - 50) * 2; // Penalty for taking too many clicks
+      const clickPenalty = Math.max(0, clicks - 50) * 2;
       const finalScore = Math.max(0, 1000 + timeBonus - clickPenalty);
       
       setTimeout(() => {
@@ -315,23 +365,23 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
   }, [gameState]);
 
   return (
-    <div className="flex flex-col items-center">
+    <div ref={containerRef} className="flex flex-col items-center w-full max-w-3xl mx-auto px-2">
       {/* Game info */}
-      <div className="flex justify-between w-full mb-4 px-4">
-        <div className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
-          HEALTH: {health}%
+      <div className="flex justify-between w-full mb-2 sm:mb-4 px-2 flex-wrap gap-2">
+        <div className="text-xs sm:text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
+          HP: {health}%
         </div>
-        <div className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }}>
-          TIME: {timeLeft}s
+        <div className="text-xs sm:text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }}>
+          ⏱️ {timeLeft}s
         </div>
-        <div className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
-          CLICKS: {clicks}
+        <div className="text-xs sm:text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}>
+          TAPS: {clicks}
         </div>
       </div>
 
       {/* Health bar */}
-      <div className="w-full mb-4 px-4">
-        <div className="h-8 bg-[#1a1a2e] border-4 border-[#a855f7] relative overflow-hidden">
+      <div className="w-full mb-2 sm:mb-4 px-2">
+        <div className="h-6 sm:h-8 bg-[#1a1a2e] border-4 border-[#a855f7] relative overflow-hidden">
           <div 
             className="h-full transition-all duration-150"
             style={{ 
@@ -342,7 +392,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
             }}
           />
           <div className="absolute inset-0 flex items-center justify-center">
-            <p className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fff', textShadow: '2px 2px 0 #000' }}>
+            <p className="text-sm sm:text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fff', textShadow: '2px 2px 0 #000' }}>
               {health}%
             </p>
           </div>
@@ -352,48 +402,63 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       {/* Game canvas */}
       <canvas
         ref={canvasRef}
-        width={700}
-        height={600}
-        className="border-4 cursor-crosshair"
+        width={canvasSize.width}
+        height={canvasSize.height}
+        className="border-4 cursor-crosshair touch-none"
         style={{ 
           borderColor: '#a855f7',
           background: '#0a0a1a',
-          imageRendering: 'pixelated'
+          imageRendering: 'pixelated',
+          maxWidth: '100%'
         }}
         onClick={handleClick}
+        onTouchStart={handleTouch}
       />
 
       {/* Instructions */}
-      <div className="mt-4 text-center" style={{ fontFamily: 'VT323, monospace', fontSize: '20px' }}>
-        <p style={{ color: '#ff006e' }}>🖱️ CLICK THE PLANET TO DESTROY IT!</p>
-        <p style={{ color: '#fbbf24' }}>⏱️ DESTROY IT BEFORE TIME RUNS OUT!</p>
+      <div className="mt-4 text-center px-2" style={{ fontFamily: 'VT323, monospace' }}>
+        <p className="text-base sm:text-xl" style={{ color: '#ff006e' }}>
+          {isMobile ? '👆 TAP THE PLANET RAPIDLY!' : '🖱️ CLICK THE PLANET TO DESTROY IT!'}
+        </p>
+        <p className="text-sm sm:text-lg" style={{ color: '#fbbf24' }}>
+          ⏱️ DESTROY IT BEFORE TIME RUNS OUT!
+        </p>
       </div>
+
+      {/* Tap hint for mobile */}
+      {isMobile && gameState === 'playing' && (
+        <div className="mt-4 animate-pulse">
+          <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+            TAP! TAP! TAP!
+          </p>
+        </div>
+      )}
 
       {/* Game Over / Win overlay */}
       {gameState !== 'playing' && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-80 z-20">
-          <div className="pixel-card p-8 text-center" style={{ borderColor: '#a855f7' }}>
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-80 z-50 p-4">
+          <div className="pixel-card p-4 sm:p-8 text-center max-w-sm w-full" style={{ borderColor: '#a855f7' }}>
             <h2 
-              className="text-4xl mb-4"
+              className="text-xl sm:text-4xl mb-4"
               style={{ 
                 fontFamily: 'Press Start 2P, cursive', 
                 color: gameState === 'won' ? '#00ff9f' : '#ff006e' 
               }}
             >
-              {gameState === 'won' ? 'PLANET DESTROYED!' : 'TIME\'S UP!'}
+              {gameState === 'won' ? 'DESTROYED!' : 'TIME\'S UP!'}
             </h2>
             {gameState === 'won' ? (
               <>
-                <p className="text-2xl mb-4" style={{ fontFamily: 'VT323, monospace' }}>
-                  CLICKS: {clicks} | TIME LEFT: {timeLeft}s
+                <p className="text-lg sm:text-2xl mb-4" style={{ fontFamily: 'VT323, monospace' }}>
+                  TAPS: {clicks} | TIME: {timeLeft}s
                 </p>
-                <p className="text-xl mb-4" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>
+                <p className="text-base sm:text-xl mb-4" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>
                   SCORE: {Math.max(0, 1000 + timeLeft * 10 - Math.max(0, clicks - 50) * 2)}
                 </p>
               </>
             ) : (
-              <p className="text-2xl mb-4" style={{ fontFamily: 'VT323, monospace' }}>
-                PLANET SURVIVED! TRY AGAIN!
+              <p className="text-lg sm:text-2xl mb-4" style={{ fontFamily: 'VT323, monospace' }}>
+                PLANET SURVIVED!
               </p>
             )}
           </div>
