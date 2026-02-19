@@ -14,7 +14,7 @@ const Dashboard = ({ user, setUser }) => {
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showCharacterCreator, setShowCharacterCreator] = useState(false);
+  const [showShipSelector, setShowShipSelector] = useState(false);
 
   useEffect(() => {
     fetchStats();
