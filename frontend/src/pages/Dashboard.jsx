@@ -53,6 +53,10 @@ const Dashboard = ({ user, setUser }) => {
     );
   }
 
+  // Calculate total mining power
+  const totalMiningPower = user?.miners?.reduce((sum, miner) => sum + (miner.power || 0), 0) || 0;
+  const coinsPerHour = totalMiningPower * 60; // Each power point = 60 coins/hour
+
   return (
     <div className="min-h-screen bg-[#0a0a1a] relative overflow-hidden">
       <div className="pixel-grid absolute inset-0 opacity-10"></div>
@@ -61,84 +65,187 @@ const Dashboard = ({ user, setUser }) => {
       <Navigation user={user} />
       
       <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
-        {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 
-            className="text-3xl md:text-5xl mb-4 pixel-text-shadow"
-            style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}
-            data-testid="dashboard-title"
-          >
-            COMMAND CENTER
-          </h1>
-          <p className="text-xl" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>
-            COMMANDER: {user?.name}
-          </p>
+        {/* Header with Power Stats */}
+        <div className="mb-6">
+          <div className="pixel-card">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              {/* Commander Info */}
+              <div className="text-center md:text-left">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>COMMANDER</p>
+                <h2 className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                  {user?.name?.split(' ')[0]?.toUpperCase() || 'PLAYER'}
+                </h2>
+              </div>
+              
+              {/* Mining Power */}
+              <div className="text-center">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>MINING POWER</p>
+                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }} data-testid="total-mining-power">
+                  {totalMiningPower}
+                </p>
+              </div>
+              
+              {/* Coins/Hour */}
+              <div className="text-center">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>COINS/HOUR</p>
+                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                  +{coinsPerHour}
+                </p>
+              </div>
+              
+              {/* Active Miners */}
+              <div className="text-center">
+                <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>ACTIVE RIGS</p>
+                <p className="text-3xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>
+                  {user?.miners?.length || 0}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Resources */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="pixel-card" data-testid="coins-display">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>COINS</p>
-                <p className="text-4xl mt-2" style={{ fontFamily: 'VT323, monospace' }}>{user?.balance?.coins || 0}</p>
+        {/* Main Layout - Mining Area + Resources */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          {/* Mining Rig Display (Left - 2 columns) */}
+          <div className="lg:col-span-2">
+            <div className="pixel-card h-full">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+                  MINING RIGS
+                </h2>
+                <button
+                  onClick={() => navigate('/shop')}
+                  className="pixel-btn pixel-btn-primary text-sm"
+                  data-testid="add-rig-button"
+                >
+                  + ADD RIG
+                </button>
               </div>
-              <div className="text-5xl coin-spin">💰</div>
+              
+              {/* Miners Grid */}
+              {user?.miners && user.miners.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {user.miners.map((miner, index) => (
+                    <div 
+                      key={index}
+                      className="border-4 border-[#00ff9f] p-3 text-center hover:border-[#00ffff] transition-colors"
+                      data-testid={`miner-slot-${index}`}
+                    >
+                      <div className="text-4xl mb-2">
+                        {miner.type === 'basic' ? '🔧' : miner.type === 'advanced' ? '⚙️' : '🚀'}
+                      </div>
+                      <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace' }}>
+                        {miner.type.toUpperCase()}
+                      </p>
+                      <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                        PWR: {miner.power}
+                      </p>
+                    </div>
+                  ))}
+                  
+                  {/* Empty Slots */}
+                  {[...Array(Math.max(0, 8 - (user?.miners?.length || 0)))].map((_, i) => (
+                    <div 
+                      key={`empty-${i}`}
+                      className="border-4 border-[#333] p-3 text-center opacity-30"
+                      data-testid={`empty-slot-${i}`}
+                    >
+                      <div className="text-4xl mb-2">📦</div>
+                      <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>EMPTY SLOT</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <div className="text-6xl mb-4">🏭</div>
+                  <p className="text-xl mb-6" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>
+                    NO MINING RIGS INSTALLED
+                  </p>
+                  <button
+                    onClick={() => navigate('/shop')}
+                    className="pixel-btn pixel-btn-primary"
+                  >
+                    BUY YOUR FIRST MINER
+                  </button>
+                </div>
+              )}
             </div>
           </div>
-          
-          <div className="pixel-card" data-testid="gems-display">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>GEMS</p>
-                <p className="text-4xl mt-2" style={{ fontFamily: 'VT323, monospace' }}>{user?.balance?.gems || 0}</p>
+
+          {/* Resources Panel (Right - 1 column) */}
+          <div className="space-y-6">
+            {/* Coins */}
+            <div className="pixel-card" data-testid="coins-display">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>COINS</p>
+                  <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                    {user?.balance?.coins || 0}
+                  </p>
+                </div>
+                <div className="text-5xl coin-spin">💰</div>
               </div>
-              <div className="text-5xl">💎</div>
             </div>
-          </div>
-          
-          <div className="pixel-card" data-testid="energy-display">
-            <div>
-              <p className="text-lg mb-2" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ffff' }}>ENERGY</p>
+            
+            {/* Gems */}
+            <div className="pixel-card" data-testid="gems-display">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <p className="text-sm mb-1" style={{ fontFamily: 'VT323, monospace', color: '#ff006e' }}>GEMS</p>
+                  <p className="text-4xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ff006e' }}>
+                    {user?.balance?.gems || 0}
+                  </p>
+                </div>
+                <div className="text-5xl">💎</div>
+              </div>
+            </div>
+            
+            {/* Energy */}
+            <div className="pixel-card" data-testid="energy-display">
+              <p className="text-sm mb-2" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>ENERGY</p>
               <div className="energy-bar mb-2">
                 <div 
                   className="energy-fill"
                   style={{ width: `${Math.min((user?.balance?.energy || 0) / 10, 100)}%` }}
                 ></div>
               </div>
-              <p className="text-2xl" style={{ fontFamily: 'VT323, monospace' }}>{user?.balance?.energy || 0} / 1000</p>
+              <p className="text-2xl" style={{ fontFamily: 'VT323, monospace' }}>
+                {user?.balance?.energy || 0} / 1000
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        {/* Bottom Section - Actions & Stats */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Quick Actions */}
           <div className="pixel-card">
-            <h2 className="text-xl mb-6" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>QUICK ACTIONS</h2>
-            <div className="space-y-4">
+            <h2 className="text-lg mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+              ACTIONS
+            </h2>
+            <div className="grid grid-cols-2 gap-4">
               <button
                 onClick={() => navigate('/minigames')}
-                className="pixel-btn pixel-btn-primary w-full"
+                className="pixel-btn pixel-btn-primary"
                 data-testid="play-minigames-button"
               >
-                🎮 PLAY MINIGAMES
+                🎮 MINIGAMES
               </button>
               
               <button
                 onClick={() => navigate('/territory')}
-                className="pixel-btn pixel-btn-secondary w-full"
+                className="pixel-btn pixel-btn-secondary"
                 data-testid="view-territories-button"
               >
-                🌍 VIEW TERRITORIES
+                🌍 TERRITORIES
               </button>
               
               <button
-                onClick={() => navigate('/shop')}
-                className="pixel-btn pixel-btn-gold w-full"
-                data-testid="visit-shop-button"
+                onClick={() => navigate('/season-pass')}
+                className="pixel-btn pixel-btn-gold"
+                data-testid="view-season-pass-button"
               >
-                🛍 VISIT SHOP
+                ⭐ SEASON PASS
               </button>
               
               <AdRewardButton 
@@ -149,46 +256,30 @@ const Dashboard = ({ user, setUser }) => {
             </div>
           </div>
 
-          {/* Stats */}
+          {/* Statistics */}
           <div className="pixel-card">
-            <h2 className="text-xl mb-6" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>STATISTICS</h2>
-            <div className="space-y-4" style={{ fontFamily: 'VT323, monospace', fontSize: '20px' }}>
-              <div className="flex justify-between border-b-2 border-[#00ff9f] pb-2">
-                <span>GAMES PLAYED:</span>
-                <span className="text-[#00ffff]">{stats?.total_games_played || 0}</span>
+            <h2 className="text-lg mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
+              STATISTICS
+            </h2>
+            <div className="space-y-3" style={{ fontFamily: 'VT323, monospace', fontSize: '18px' }}>
+              <div className="flex justify-between items-center border-b-2 border-[#00ff9f] pb-2">
+                <span>🎮 GAMES PLAYED:</span>
+                <span className="text-[#00ffff] text-xl">{stats?.total_games_played || 0}</span>
               </div>
-              <div className="flex justify-between border-b-2 border-[#00ff9f] pb-2">
-                <span>ENERGY EARNED:</span>
-                <span className="text-[#00ffff]">{stats?.total_energy_earned || 0}</span>
+              <div className="flex justify-between items-center border-b-2 border-[#00ff9f] pb-2">
+                <span>⚡ ENERGY EARNED:</span>
+                <span className="text-[#00ffff] text-xl">{stats?.total_energy_earned || 0}</span>
               </div>
-              <div className="flex justify-between border-b-2 border-[#00ff9f] pb-2">
-                <span>TERRITORIES:</span>
-                <span className="text-[#00ffff]">{stats?.territories_owned || 0}</span>
+              <div className="flex justify-between items-center border-b-2 border-[#00ff9f] pb-2">
+                <span>🌍 TERRITORIES:</span>
+                <span className="text-[#00ffff] text-xl">{stats?.territories_owned || 0} / 6</span>
               </div>
-              <div className="flex justify-between border-b-2 border-[#00ff9f] pb-2">
-                <span>ACTIVE MINERS:</span>
-                <span className="text-[#00ffff]">{stats?.active_miners || 0}</span>
+              <div className="flex justify-between items-center border-b-2 border-[#00ff9f] pb-2">
+                <span>🏆 SEASON LVL:</span>
+                <span className="text-[#ffd700] text-xl">{user?.season_pass?.level || 1}</span>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Season Pass Teaser */}
-        <div className="pixel-card text-center">
-          <h2 className="text-2xl mb-4" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>SEASON PASS</h2>
-          <p className="text-xl mb-4" style={{ fontFamily: 'VT323, monospace' }}>
-            CURRENT TIER: {user?.season_pass?.tier?.toUpperCase() || 'FREE'}
-          </p>
-          <p className="text-lg mb-6" style={{ fontFamily: 'VT323, monospace', color: '#00bfff' }}>
-            LEVEL {user?.season_pass?.level || 1} / 50
-          </p>
-          <button
-            onClick={() => navigate('/season-pass')}
-            className="pixel-btn pixel-btn-gold"
-            data-testid="view-season-pass-button"
-          >
-            VIEW SEASON PASS
-          </button>
         </div>
       </div>
     </div>
