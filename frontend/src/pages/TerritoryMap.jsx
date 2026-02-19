@@ -200,18 +200,32 @@ const TerritoryMap = ({ user, setUser }) => {
         const px = x + Math.cos(angle) * planet.orbitRadius * scale;
         const py = y + Math.sin(angle) * planet.orbitRadius * scale;
 
-        // Planet glow
-        if (system.discovered) {
+        if (system.discovered && planetSpriteRef.current) {
+          // Draw planet from sprite sheet
+          const planetSize = planet.size * scale;
+          ctx.save();
+          
+          // Add glow for discovered planets
           ctx.shadowBlur = 15;
           ctx.shadowColor = planet.glow;
+          
+          // Draw the planet sprite
+          ctx.drawImage(
+            planetSpriteRef.current,
+            planet.sx, planet.sy, 64, 64, // Source rectangle in sprite sheet
+            px - planetSize / 2, py - planetSize / 2, planetSize, planetSize // Destination
+          );
+          
+          ctx.shadowBlur = 0;
+          ctx.restore();
+        } else {
+          // Draw unknown planet (grey circle for undiscovered)
+          ctx.fillStyle = '#333';
+          ctx.beginPath();
+          ctx.arc(px, py, planet.size * scale * 0.5, 0, Math.PI * 2);
+          ctx.fill();
         }
-
-        // Planet body
-        ctx.fillStyle = system.discovered ? planet.color : '#333';
-        ctx.beginPath();
-        ctx.arc(px, py, planet.size * scale * 0.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
+      });
 
         // Planet emoji (if discovered)
         if (system.discovered && scale > 0.5) {
