@@ -68,23 +68,23 @@ const Dashboard = ({ user, setUser }) => {
       <Navigation user={user} />
       
       <div className="relative z-10 container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-7xl">
-        {/* Cockpit View with Commander */}
+        {/* Ship View */}
         <div className="mb-4 sm:mb-6">
           <div className="flex flex-col sm:flex-row items-center justify-between mb-2 gap-2">
             <h2 className="text-sm sm:text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
-              YOUR SHIP
+              YOUR FLAGSHIP
             </h2>
             <button
-              onClick={() => setShowCharacterCreator(true)}
+              onClick={() => setShowShipSelector(true)}
               className="pixel-btn text-xs w-full sm:w-auto"
               style={{ background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)', color: '#000' }}
-              data-testid="customize-character-button"
+              data-testid="change-ship-button"
             >
-              \u2699\ufe0f CUSTOMIZE
+              🚀 CHANGE SHIP
             </button>
           </div>
-          <CockpitView 
-            character={user?.character || {}} 
+          <ShipView 
+            ship={user?.ship} 
             userName={user?.name?.split(' ')[0]?.toUpperCase() || 'UNKNOWN'}
           />
         </div>
