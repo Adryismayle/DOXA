@@ -45,6 +45,14 @@ class User(BaseModel):
     territories: List[str] = Field(default_factory=list)
     miners: List[Dict] = Field(default_factory=list)
     season_pass: Dict = Field(default_factory=lambda: {"tier": "free", "level": 1, "claimed_rewards": []})
+    character: Dict = Field(default_factory=lambda: {
+        "skin": "#ffd4a3",
+        "hairColor": "#2c1810",
+        "hairStyle": "short",
+        "suitColor": "#4169e1",
+        "suitStyle": "pilot",
+        "accessory": "none"
+    })
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     
 class UserSession(BaseModel):
@@ -81,6 +89,9 @@ class TerritoryClaimRequest(BaseModel):
 
 class MinerPurchaseRequest(BaseModel):
     miner_type: str
+
+class CharacterUpdateRequest(BaseModel):
+    character: Dict
 
 # Helper: Get current user from session token
 async def get_current_user(authorization: Optional[str] = Header(None), request: Request = None):
@@ -321,6 +332,17 @@ async def purchase_miner(miner_req: MinerPurchaseRequest, current_user: User = D
     )
     
     return {"success": True, "miner": miner, "message": f"{miner_req.miner_type.capitalize()} miner purchased!"}
+
+# CHARACTER CUSTOMIZATION
+@api_router.post("/game/character/update")
+async def update_character(char_req: CharacterUpdateRequest, current_user: User = Depends(get_current_user)):
+    """Update character appearance"""
+    await db.users.update_one(
+        {"user_id": current_user.user_id},
+        {"$set": {"character": char_req.character}}
+    )
+    
+    return {"success": True, "message": "Character updated!", "character": char_req.character}
 
 # AD REWARD ENDPOINTS
 @api_router.post("/ads/reward")
