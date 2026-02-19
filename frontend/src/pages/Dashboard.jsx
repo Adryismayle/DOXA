@@ -345,13 +345,13 @@ const Dashboard = ({ user, setUser }) => {
         </div>
       </div>
 
-      {/* Character Creator Modal */}
-      <CharacterCreator
-        open={showCharacterCreator}
-        onClose={() => setShowCharacterCreator(false)}
-        currentCharacter={user?.character}
-        onSave={(newCharacter) => {
-          setUser(prev => ({ ...prev, character: newCharacter }));
+      {/* Ship Selector Modal */}
+      <ShipSelector
+        open={showShipSelector}
+        onClose={() => setShowShipSelector(false)}
+        currentShip={user?.ship}
+        onSave={(newShip) => {
+          setUser(prev => ({ ...prev, ship: newShip }));
         }}
       />
     </div>
