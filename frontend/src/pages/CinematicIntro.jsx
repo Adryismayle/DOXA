@@ -30,7 +30,8 @@ const CinematicIntro = ({ onComplete }) => {
   }, [currentScene]);
 
   const skipIntro = () => {
-    onComplete();
+    // Skip to the final scene with the logo
+    setCurrentScene(scenes.length);
   };
 
   if (currentScene >= scenes.length) {
