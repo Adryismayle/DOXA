@@ -503,6 +503,55 @@ async def get_payment_status(session_id: str, current_user: User = Depends(get_c
         logging.error(f"Payment status error: {e}")
         raise HTTPException(status_code=500, detail="Failed to check payment status")
 
+# DEMO/TEST ENDPOINT - For testing only
+@api_router.post("/auth/demo")
+async def create_demo_session(response: Response):
+    """Create a demo session for testing"""
+    demo_user_id = "demo_user_001"
+    demo_email = "demo@doxa-explorer.com"
+    demo_name = "DEMO EXPLORER"
+    
+    # Check if demo user exists
+    existing_user = await db.users.find_one({"user_id": demo_user_id}, {"_id": 0})
+    
+    if not existing_user:
+        # Create demo user
+        new_user = User(
+            user_id=demo_user_id,
+            email=demo_email,
+            name=demo_name,
+            picture=None
+        )
+        await db.users.insert_one(new_user.model_dump())
+    
+    # Create session
+    session_token = f"demo_session_{uuid.uuid4().hex[:16]}"
+    expires_at = datetime.now(timezone.utc) + timedelta(days=7)
+    
+    # Delete old demo sessions
+    await db.user_sessions.delete_many({"user_id": demo_user_id})
+    
+    session_obj = UserSession(
+        session_token=session_token,
+        user_id=demo_user_id,
+        expires_at=expires_at
+    )
+    
+    await db.user_sessions.insert_one(session_obj.model_dump())
+    
+    # Set cookie
+    response.set_cookie(
+        key="session_token",
+        value=session_token,
+        httponly=True,
+        secure=True,
+        samesite="none",
+        max_age=7*24*60*60,
+        path="/"
+    )
+    
+    return {"success": True, "message": "Demo session created", "redirect": "/dashboard"}
+
 @api_router.post("/webhook/stripe")
 async def stripe_webhook(request: Request):
     """Handle Stripe webhooks"""
