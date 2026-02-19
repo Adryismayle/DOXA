@@ -85,21 +85,20 @@ const LandingPage = () => {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
-        {/* Title */}
-        <div className="text-center mb-12 pixel-fade-in">
-          <h1 
-            className="text-5xl md:text-7xl lg:text-8xl mb-6 pixel-text-shadow glow-pulse"
+        {/* Logo */}
+        <div className="text-center mb-8 pixel-fade-in">
+          <img 
+            src="/doxa-logo.png" 
+            alt="DOXA: The Lost Galaxy"
+            className="w-64 sm:w-80 md:w-96 lg:w-[420px] mx-auto mb-4 glow-pulse"
             style={{ 
-              fontFamily: 'Press Start 2P, cursive', 
-              color: '#a855f7',
-              textShadow: '0 0 30px rgba(168, 85, 247, 0.8)'
+              filter: 'drop-shadow(0 0 30px rgba(96, 165, 250, 0.6))',
+              imageRendering: 'auto'
             }}
-            data-testid="game-title"
-          >
-            DOXA
-          </h1>
+            data-testid="game-logo"
+          />
           <h2 
-            className="text-2xl md:text-4xl mb-4 pixel-text-shadow"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-4 pixel-text-shadow"
             style={{ fontFamily: 'Press Start 2P, cursive', color: '#60a5fa' }}
           >
             THE LOST GALAXY
