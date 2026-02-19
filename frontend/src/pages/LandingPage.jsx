@@ -160,6 +160,20 @@ const LandingPage = () => {
         <p className="mt-8 text-center" style={{ fontFamily: 'VT323, monospace', fontSize: '18px', color: '#a855f7' }}>
           &gt; GOOGLE AUTH REQUIRED TO SAVE PROGRESS &lt;
         </p>
+
+        {/* Demo Button */}
+        <button
+          onClick={handleDemoLogin}
+          disabled={demoLoading}
+          className="mt-4 pixel-btn text-sm"
+          style={{
+            background: 'linear-gradient(135deg, #333 0%, #555 100%)',
+            color: '#aaa',
+          }}
+          data-testid="demo-login-button"
+        >
+          {demoLoading ? 'LOADING...' : '🎮 TRY DEMO'}
+        </button>
         
         {hasSeenIntro && (
           <button
