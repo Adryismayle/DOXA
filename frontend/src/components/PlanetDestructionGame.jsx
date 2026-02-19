@@ -86,7 +86,7 @@ const PlanetDestructionGame = ({ onGameEnd }) => {
       }
       clearInterval(timerInterval);
     };
-  }, [gameState, canvasSize]);
+  }, [gameState, canvasSize, imageLoaded]);
 
   const gameLoop = () => {
     const canvas = canvasRef.current;
