@@ -42,6 +42,19 @@ const LandingPage = () => {
     window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
   };
 
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    try {
+      await axios.post(`${API}/auth/demo`, {}, { withCredentials: true });
+      toast.success('Demo session created!');
+      navigate('/dashboard');
+    } catch (error) {
+      toast.error('Failed to create demo session');
+    } finally {
+      setDemoLoading(false);
+    }
+  };
+
   if (showIntro) {
     return <CinematicIntro onComplete={handleIntroComplete} />;
   }
