@@ -4,6 +4,8 @@ import axios from "axios";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import AdRewardButton from "@/components/AdRewardButton";
+import CockpitView from "@/components/CockpitView";
+import CharacterCreator from "@/components/CharacterCreator";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -12,6 +14,7 @@ const Dashboard = ({ user, setUser }) => {
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showCharacterCreator, setShowCharacterCreator] = useState(false);
 
   useEffect(() => {
     fetchStats();
@@ -65,6 +68,27 @@ const Dashboard = ({ user, setUser }) => {
       <Navigation user={user} />
       
       <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
+        {/* Cockpit View with Commander */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-lg" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+              YOUR SHIP
+            </h2>
+            <button
+              onClick={() => setShowCharacterCreator(true)}
+              className="pixel-btn text-sm"
+              style={{ background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)', color: '#000' }}
+              data-testid="customize-character-button"
+            >
+              \u2699\ufe0f CUSTOMIZE COMMANDER
+            </button>
+          </div>
+          <CockpitView 
+            character={user?.character || {}} 
+            userName={user?.name?.split(' ')[0]?.toUpperCase() || 'UNKNOWN'}
+          />
+        </div>
+
         {/* Header with Power Stats */}
         <div className="mb-6">
           <div className="pixel-card glow-pulse" style={{ borderColor: '#a855f7' }}>
@@ -320,6 +344,16 @@ const Dashboard = ({ user, setUser }) => {
           </div>
         </div>
       </div>
+
+      {/* Character Creator Modal */}
+      <CharacterCreator
+        open={showCharacterCreator}
+        onClose={() => setShowCharacterCreator(false)}
+        currentCharacter={user?.character}
+        onSave={(newCharacter) => {
+          setUser(prev => ({ ...prev, character: newCharacter }));
+        }}
+      />
     </div>
   );
 };
