@@ -108,18 +108,17 @@ const Dashboard = ({ user, setUser }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* Mining Rig Display (Left - 2 columns) */}
           <div className="lg:col-span-2">
-            <div className="pixel-card h-full">
+            <div className="pixel-card h-full" style={{ borderColor: '#a855f7' }}>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#00ff9f' }}>
-                  MINING RIGS
+                <h2 className="text-xl" style={{ fontFamily: 'Press Start 2P, cursive', color: '#a855f7' }}>
+                  SHIP MODULES
                 </h2>
                 <button
                   onClick={() => navigate('/shop')}
-                  className="pixel-btn pixel-btn-primary text-sm"
+                  className="pixel-btn text-sm"
+                  style={{ background: 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)', color: '#fff' }}
                   data-testid="add-rig-button"
-                >
-                  + ADD RIG
-                </button>
+                >\n                  + UPGRADE\n                </button>
               </div>
               
               {/* Miners Grid */}
@@ -128,29 +127,30 @@ const Dashboard = ({ user, setUser }) => {
                   {user.miners.map((miner, index) => (
                     <div 
                       key={index}
-                      className="border-4 border-[#00ff9f] p-3 text-center hover:border-[#00ffff] transition-colors mining-active glow-pulse"
+                      className="border-4 p-3 text-center hover:border-[#60a5fa] transition-colors mining-active glow-pulse"
                       style={{
-                        background: 'linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%)',
-                        boxShadow: '0 0 15px rgba(0, 255, 159, 0.3), inset 0 0 10px rgba(0, 255, 159, 0.1)'
+                        borderColor: '#a855f7',
+                        background: 'linear-gradient(135deg, #1a0a2e 0%, #16213e 100%)',
+                        boxShadow: '0 0 15px rgba(168, 85, 247, 0.3), inset 0 0 10px rgba(168, 85, 247, 0.1)'
                       }}
                       data-testid={`miner-slot-${index}`}
                     >
                       <div className="text-5xl mb-2 mining-active">
                         {miner.type === 'basic' ? '🔧' : miner.type === 'advanced' ? '⚙️' : '🚀'}
                       </div>
-                      <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#00ffff' }}>
-                        {miner.type.toUpperCase()}
+                      <p className="text-xs mb-1" style={{ fontFamily: 'VT323, monospace', color: '#60a5fa' }}>
+                        {miner.type.toUpperCase()} MODULE
                       </p>
                       <div className="flex items-center justify-center gap-1">
-                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#ffd700' }}>PWR:</span>
-                        <p className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#ffd700' }}>
+                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#fbbf24' }}>PWR:</span>
+                        <p className="text-xl number-pulse" style={{ fontFamily: 'Press Start 2P, cursive', color: '#fbbf24' }}>
                           {miner.power}
                         </p>
                       </div>
                       {/* Mining status indicator */}
                       <div className="mt-2 flex items-center justify-center gap-1">
-                        <div className="w-2 h-2 bg-[#00ff9f] rounded-full blink"></div>
-                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#00ff9f' }}>MINING</span>
+                        <div className="w-2 h-2 rounded-full blink" style={{ background: '#a855f7' }}></div>
+                        <span className="text-xs" style={{ fontFamily: 'VT323, monospace', color: '#a855f7' }}>ACTIVE</span>
                       </div>
                     </div>
                   ))}
@@ -159,30 +159,32 @@ const Dashboard = ({ user, setUser }) => {
                   {[...Array(Math.max(0, 8 - (user?.miners?.length || 0)))].map((_, i) => (
                     <div 
                       key={`empty-${i}`}
-                      className="border-4 border-[#333] p-3 text-center opacity-30 hover:opacity-50 hover:border-[#00ff9f] transition-all cursor-pointer"
+                      className="border-4 border-[#333] p-3 text-center opacity-30 hover:opacity-50 transition-all cursor-pointer"
                       onClick={() => navigate('/shop')}
                       data-testid={`empty-slot-${i}`}
                       style={{
-                        background: 'linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%)'
+                        background: 'linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%)',
+                        borderColor: '#444'
                       }}
                     >
                       <div className="text-4xl mb-2">📦</div>
-                      <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>EMPTY SLOT</p>
-                      <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>CLICK TO ADD</p>
+                      <p className="text-xs" style={{ fontFamily: 'VT323, monospace' }}>EMPTY BAY</p>
+                      <p className="text-xs mt-1" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>CLICK TO INSTALL</p>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="text-center py-12">
-                  <div className="text-6xl mb-4">🏭</div>
+                  <div className="text-6xl mb-4">🛸</div>
                   <p className="text-xl mb-6" style={{ fontFamily: 'VT323, monospace', color: '#666' }}>
-                    NO MINING RIGS INSTALLED
+                    NO MODULES INSTALLED
                   </p>
                   <button
                     onClick={() => navigate('/shop')}
-                    className="pixel-btn pixel-btn-primary"
+                    className=\"pixel-btn\"
+                    style={{ background: 'linear-gradient(135deg, #a855f7 0%, #3b82f6 100%)', color: '#fff' }}
                   >
-                    BUY YOUR FIRST MINER
+                    VISIT SHIPYARD
                   </button>
                 </div>
               )}
